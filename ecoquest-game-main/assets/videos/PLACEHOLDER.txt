@@ -1,0 +1,9 @@
+This is a placeholder for your solar flare video file.
+
+To add your video:
+1. Replace this file with your actual video: solar-flare-challenge.mp4
+2. Make sure it's in 16:9 landscape format
+3. Recommended resolution: 1280x720 or 1920x1080
+4. Keep file size under 100MB for optimal performance
+
+The video player will automatically detect when you add the real video file.

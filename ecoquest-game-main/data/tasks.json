@@ -1,0 +1,86 @@
+
+{
+  "spaceTaskCategories": [
+    {
+      "id": "space-missions",
+      "name": "Space Missions",
+      "tasks": [
+        {
+          "id": "mission_1",
+          "title": "Solar System Observer",
+          "description": "Study and identify 5 different planets in our solar system",
+          "points": 75,
+          "duration": "3 days",
+          "difficulty": "easy",
+          "icon": "🪐"
+        },
+        {
+          "id": "mission_2", 
+          "title": "Solar Flare Survivor",
+          "description": "Survive for 2+ minutes in the Solar Flare Challenge game",
+          "points": 100,
+          "duration": "1 day",
+          "difficulty": "medium",
+          "icon": "☀️"
+        },
+        {
+          "id": "mission_3",
+          "title": "Space Knowledge Master",
+          "description": "Complete all 4 chapters in the Space Learning Academy",
+          "points": 150,
+          "duration": "1 week",
+          "difficulty": "medium",
+          "icon": "📚"
+        }
+      ]
+    },
+    {
+      "id": "space-exploration",
+      "name": "Space Exploration",
+      "tasks": [
+        {
+          "id": "explore_1",
+          "title": "Rocket Science Student",
+          "description": "Read 3 different space e-books from the library",
+          "points": 60,
+          "duration": "2 days", 
+          "difficulty": "easy",
+          "icon": "🚀"
+        },
+        {
+          "id": "explore_2",
+          "title": "Cosmic Quiz Champion", 
+          "description": "Score 80% or higher on the Space Science Quiz",
+          "points": 120,
+          "duration": "3 days",
+          "difficulty": "hard",
+          "icon": "🧠"
+        }
+      ]
+    },
+    {
+      "id": "space-achievements",
+      "name": "Space Achievements",
+      "tasks": [
+        {
+          "id": "achieve_1",
+          "title": "Weekly Space Explorer",
+          "description": "Play space games for 5 consecutive days",
+          "points": 200,
+          "duration": "1 week",
+          "difficulty": "hard",
+          "icon": "🏆"
+        },
+        {
+          "id": "achieve_2",
+          "title": "Space Cadet Graduation",
+          "description": "Earn 500 total Space Points across all activities",
+          "points": 250,
+          "duration": "ongoing",
+          "difficulty": "expert",
+          "icon": "👨‍🚀"
+        }
+      ]
+    }
+  ]
+}

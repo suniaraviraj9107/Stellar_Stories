@@ -1,0 +1,73 @@
+{
+  "name": "spacequest-game",
+  "productName": "SpaceQuest Game",
+  "version": "1.0.0",
+  "description": "An educational space exploration game for kids",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "copy-files": "node copy-files.js",
+    "prebuild": "npm run copy-files",
+    "build": "electron-builder build",
+    "build-win": "electron-builder build --win",
+    "postbuild-win": "node -e \"require('fs-extra').copy('./build/launch.bat', './dist/launch.bat')\"",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "author": "SpaceQuest Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^24.8.8",
+    "electron-builder": "^24.13.3",
+    "png-to-ico": "^3.0.1"
+  },
+  "build": {
+    "appId": "com.spacequest.game",
+    "productName": "SpaceQuest Game",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "!dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "app/game",
+        "to": "game",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icons"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpaceQuest Game"
+    }
+  }
+}

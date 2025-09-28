@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
+            color: white;
+            padding: 20px;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .test-link {
+            display: inline-block;
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 25px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .test-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🚀 SpaceQuest Connection Test</h1>
+        <p>Test all navigation links and ensure proper connections between files.</p>
+
+        <div class="section">
+            <h2>🏠 Main Navigation</h2>
+            <a href="index.html" class="test-link">🏠 Home Page</a>
+            <a href="auth.html" class="test-link">🔐 Authentication</a>
+            <a href="dashboard.html" class="test-link">🎯 Dashboard</a>
+            <a href="game-hub.html" class="test-link">🎮 Game Hub</a>
+        </div>
+
+        <div class="section">
+            <h2>🎮 Games & Learning</h2>
+            <a href="solar-system-explorer.html" class="test-link">☀️ Solar System Explorer</a>
+            <a href="space-journey.html" class="test-link">🌞 Solar Flare Academy</a>
+            <a href="space-quiz.html" class="test-link">🧠 Space Quiz</a>
+            <a href="learning-space.html" class="test-link">📚 Learning Space</a>
+        </div>
+
+        <div class="section">
+            <h2>📁 File Status Check</h2>
+            <div id="fileStatus">
+                <p>Checking file connections...</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Quick Fixes</h2>
+            <button onclick="clearStorage()" class="test-link">🗑️ Clear Local Storage</button>
+            <button onclick="testConnections()" class="test-link">🔍 Test All Connections</button>
+        </div>
+    </div>
+
+    <script>
+        function clearStorage() {
+            localStorage.clear();
+            sessionStorage.clear();
+            alert('✅ All local storage cleared!');
+        }
+
+        function testConnections() {
+            const files = [
+                'index.html',
+                'dashboard.html',
+                'game-hub.html',
+                'solar-system-explorer.html',
+                'space-journey.html',
+                'space-quiz.html',
+                'auth.html',
+                'learning-space.html',
+                'css/style.css',
+                'css/game.css',
+                'css/game-hub.css',
+                'js/main.js',
+                'js/game-hub.js',
+                'js/space-quiz.js'
+            ];
+
+            const statusDiv = document.getElementById('fileStatus');
+            statusDiv.innerHTML = '<h3>🔍 Testing File Connections:</h3>';
+
+            files.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        const status = response.ok ? '✅' : '❌';
+                        statusDiv.innerHTML += `<p>${status} ${file} - ${response.status}</p>`;
+                    })
+                    .catch(error => {
+                        statusDiv.innerHTML += `<p>❌ ${file} - Failed to load</p>`;
+                    });
+            });
+        }
+
+        // Auto-test on load
+        document.addEventListener('DOMContentLoaded', testConnections);
+    </script>
+</body>
+</html>

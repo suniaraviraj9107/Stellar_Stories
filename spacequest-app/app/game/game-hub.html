@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Game Hub</title>
+    <link rel="stylesheet" href="css/game-hub.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Video block styling */
+        .video-block {
+            display: none;
+            margin-top: 10px;
+            background: #111;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .video-block video {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+        .animation-btn {
+            margin-top: 8px;
+            background: #444;
+            color: #fff;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .animation-btn:hover {
+            background: #666;
+        }
+        
+        /* Language selector styling */
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .language-selector select {
+            background-color: rgba(30, 30, 60, 0.8);
+            color: #fff;
+            border: 2px solid #4fc3f7;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .language-selector select:hover {
+            background-color: rgba(40, 40, 80, 0.9);
+            border-color: #29b6f6;
+        }
+        
+        @media (max-width: 768px) {
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-hub-container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </div>
+        
+        <!-- Header with Rankings -->
+        <header class="hub-header">
+            <div class="logo-section">
+                <h1>🚀 <span data-i18n="command_center">SpaceQuest Command Center</span></h1>
+                <p data-i18n="choose_mission">Choose your mission and explore the universe!</p>
+            </div>
+            
+            <div class="top-players">
+                <h3>🏆 <span data-i18n="weekly_champions">Weekly Champions</span></h3>
+                <div class="leaderboard-mini">
+                    <div class="player-rank">
+                        <span class="rank-badge gold">1</span>
+                        <span class="player-name" id="topPlayer1">CosmicCommander</span>
+                        <span class="player-points" id="topPoints1">2350 pts</span>
+                    </div>
+                    <div class="player-rank">
+                        <span class="rank-badge silver">2</span>
+                        <span class="player-name" id="topPlayer2">StarNavigator</span>
+                        <span class="player-points" id="topPoints2">1890 pts</span>
+                    </div>
+                    <div class="player-rank">
+                        <span class="rank-badge bronze">3</span>
+                        <span class="player-name" id="topPlayer3">SpaceExplorer</span>
+                        <span class="player-points" id="topPoints3">1675 pts</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-stats">
+                    <span id="currentUsername">Space Explorer</span>
+                    <div class="user-points">
+                        <span>⭐ <span id="userTotalPoints">0</span></span>
+                        <span class="user-rank" id="userCurrentRank" data-i18n="rank_beginner">Beginner</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Selection Grid -->
+        <main class="games-grid">
+            <!-- Solar System Explorer -->
+            <div class="game-card solar-game" data-game="solar">
+                <div class="game-preview">
+                    <div class="game-icon">☀️</div>
+                    <div class="game-animation solar-pulse"></div>
+                </div>
+                <div class="game-info">
+                    <h3 data-i18n="solar_explorer">Solar System Explorer</h3>
+                    <p data-i18n="solar_description">Journey through our solar system and learn about planets, moons, and asteroids!</p>
+                    <div class="game-stats">
+                        <span class="difficulty easy" data-i18n="difficulty_easy">Easy</span>
+                        <span class="points-reward">+50-200 pts</span>
+                        <span class="players-count" id="solarPlayers">245 players</span>
+                    </div>
+                    <div class="game-tasks">
+                        <h4>Weekly Missions:</h4>
+                        <ul>
+                            <li>🪐 <span data-i18n="task_visit_planets">Visit all 8 planets in solar system</span></li>
+                            <li>📸 <span data-i18n="task_capture_moons">Capture images of 5 different moons</span></li>
+                            <li>🧠 <span data-i18n="task_quiz_score">Score 80%+ in planetary science quiz</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="play-btn" onclick="startGame('solar')">🚀 <span data-i18n="launch_mission">Launch Mission</span></button>
+                <div class="video-block" id="solarVideo">
+                    <video controls>
+                        <source src="videos/solar.mp4" type="video/mp4">
+                        Your browser does not support video.
+                    </video>
+                </div>
+                <div class="completion-status">
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">0% Complete</span>
+                </div>
+            </div>
+            <!-- Space Explorer Academy -->
+            <div class="game-card space-game featured" data-game="space">
+                <div class="featured-badge">🌟 NEW!</div>
+                <div class="game-preview">
+                    <div class="game-icon">🚀</div>
+                    <div class="game-animation space-float"></div>
+                </div>
+                <div class="game-info">
+                    <h3 data-i18n="space_academy">Space Explorer Academy</h3>
+                    <p data-i18n="space_description">Journey through cosmos! Protect Earth from solar flares while learning about space.</p>
+                    <div class="game-stats">
+                        <span class="difficulty hard" data-i18n="difficulty_hard">Hard</span>
+                        <span class="points-reward">+200-750 pts</span>
+                        <span class="players-count" id="spacePlayers">67 players</span>
+                    </div>
+                    <div class="game-tasks">
+                        <h4><span data-i18n="weekly_tasks">Weekly Tasks</span>:</h4>
+                        <ul>
+                            <li>🌞 <span data-i18n="task_solar_flare">Survive 2+ minutes in Solar Flare game</span></li>
+                            <li>🌙 <span data-i18n="task_moon_journal">Complete moon observation journal</span></li>
+                            <li>📚 <span data-i18n="task_space_chapters">Master all 4 space learning chapters</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="play-btn" onclick="startGame('space')">🎮 <span data-i18n="start_quest">Start Quest</span></button>
+                <div class="video-block" id="spaceVideo">
+                    <video controls>
+                        <source src="videos/space.mp4" type="video/mp4">
+                        Your browser does not support video.
+                    </video>
+                </div>
+                <div class="completion-status">
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">0% Complete</span>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="game-card quiz-game" data-game="quiz">
+                <div class="game-preview">
+                    <div class="game-icon">🧠</div>
+                    <div class="game-animation brain-pulse"></div>
+                </div>
+                <div class="game-info">
+                    <h3 data-i18n="space_quiz">Space Science Quiz</h3>
+                    <p data-i18n="quiz_description">Test your astronomical knowledge! Quick-fire questions about space and science.</p>
+                    <div class="game-stats">
+                        <span class="difficulty easy">Easy</span>
+                        <span class="points-reward">+25-100 pts</span>
+                        <span class="players-count" id="quizPlayers">312 players</span>
+                    </div>
+                    <div class="game-tasks">
+                        <h4>Weekly Missions:</h4>
+                        <ul>
+                            <li>🏆 Score perfect 100% in astronomy</li>
+                            <li>🔥 Maintain 5-day quiz streak</li>
+                            <li>🎯 Answer 50 space questions correctly</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="play-btn" onclick="startGame('quiz')">🚀 <span data-i18n="start_quiz">Start Quiz</span></button>
+                <div class="completion-status">
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">0% Complete</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Weekly Leaderboard Modal -->
+        <div id="leaderboardModal" class="modal hidden">
+            <div class="modal-content leaderboard-full">
+                <div class="modal-header">
+                    <h2>🏆 <span data-i18n="weekly_leaderboard">Weekly Champions Leaderboard</span></h2>
+                    <button class="close-modal" onclick="closeLeaderboard()">&times;</button>
+                </div>
+                <div class="leaderboard-content">
+                    <div class="leaderboard-period">
+                        <span><span data-i18n="week_of">Week of</span>: <span id="currentWeek">September 22-28, 2025</span></span>
+                        <span><span data-i18n="resets_in">Resets in</span>: <span id="timeUntilReset">3 days</span></span>
+                    </div>
+                    <div class="leaderboard-list" id="fullLeaderboard">
+                        <div class="leaderboard-entry rank-1">
+                            <span class="rank">1</span>
+                            <span class="player">CosmicCommander</span>
+                            <span class="points">2350 pts</span>
+                        </div>
+                        <div class="leaderboard-entry rank-2">
+                            <span class="rank">2</span>
+                            <span class="player">StarNavigator</span>
+                            <span class="points">1890 pts</span>
+                        </div>
+                        <div class="leaderboard-entry rank-3">
+                            <span class="rank">3</span>
+                            <span class="player">SpaceExplorer</span>
+                            <span class="points">1675 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="hub-footer">
+            <div class="footer-content">
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🚀</span>
+                        <span class="stat-value" id="totalGames">6</span>
+                        <span class="stat-label" data-i18n="missions_available">Missions Available</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">👨‍🚀</span>
+                        <span class="stat-value" id="activePlayers">1,067</span>
+                        <span class="stat-label" data-i18n="active_astronauts">Active Astronauts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="impactPoints">25,842</span>
+                        <span class="stat-label" data-i18n="cosmic_points">Cosmic Points This Week</span>
+                    </div>
+                </div>
+                <button class="leaderboard-btn" onclick="showFullLeaderboard()">
+                    🏆 <span data-i18n="view_leaderboard">View Full Leaderboard</span>
+                </button>
+                <button class="achievers-btn" onclick="window.location.href='top-achievers.html'">
+                    🌟 <span data-i18n="our_achievers">Our Achievers</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Game navigation functions
+        function startGame(gameType) {
+            // Track game start
+            if (typeof window.gameHub !== 'undefined') {
+                window.gameHub.trackUserActivity(gameType);
+            }
+            
+            // Navigate to appropriate game
+            switch(gameType) {
+                case 'solar':
+                    window.location.href = 'solar-system-explorer.html';
+                    break;
+                case 'station':
+                    window.location.href = 'game-hub.html'; // Placeholder
+                    break;
+                case 'rocket':
+                    window.location.href = 'game-hub.html'; // Placeholder
+                    break;
+                case 'galaxy':
+                    window.location.href = 'game-hub.html'; // Placeholder
+                    break;
+                case 'space':
+                    window.location.href = 'learning-space.html?section=animation';
+                    break;
+                case 'quiz':
+                    window.location.href = 'space-quiz.html';
+                    break;
+                default:
+                    console.log('Game not yet available:', gameType);
+                    alert('🚧 This game is coming soon! Stay tuned for updates.');
+            }
+        }
+
+        // Toggle video visibility
+        function toggleVideo(videoId) {
+            const videoBlock = document.getElementById(videoId);
+            if (videoBlock.style.display === "none" || videoBlock.style.display === "") {
+                videoBlock.style.display = "block";
+            } else {
+                videoBlock.style.display = "none";
+            }
+        }
+
+        // Leaderboard functions
+        function showFullLeaderboard() {
+            document.getElementById('leaderboardModal').classList.remove('hidden');
+        }
+
+        function closeLeaderboard() {
+            document.getElementById('leaderboardModal').classList.add('hidden');
+        }
+
+        // Click outside modal to close
+        document.getElementById('leaderboardModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLeaderboard();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load game hub functionality if available
+            if (typeof window.GameHub !== 'undefined') {
+                window.gameHub = new GameHub();
+            }
+            
+            // Update progress bars based on local storage
+            updateProgressBars();
+        });
+
+        // Update progress bars from local storage
+        function updateProgressBars() {
+            const games = ['solar', 'station', 'rocket', 'galaxy', 'space', 'quiz'];
+            games.forEach(game => {
+                const progress = localStorage.getItem(`game-progress-${game}`) || 0;
+                const progressFill = document.querySelector(`[data-game="${game}"] .progress-fill`);
+                const progressText = document.querySelector(`[data-game="${game}"] .progress-text`);
+                
+                if (progressFill && progressText) {
+                    progressFill.style.width = progress + '%';
+                    progressText.textContent = progress + '% Complete';
+                }
+            });
+        }
+    </script>
+    
+    <!-- Load external game hub JavaScript if available -->
+    <script src="js/game-hub.js" defer></script>
+    
+    <!-- Load language system -->
+    <script src="js/language.js"></script>
+    <script src="js/language-test.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Language selector functionality
+            const languageSelector = document.getElementById('languageSelect');
+            
+            // Set initial value based on saved language
+            const savedLang = localStorage.getItem('spacequest-lang') || 'en';
+            if (languageSelector) {
+                languageSelector.value = savedLang;
+                
+                // Add change event listener
+                languageSelector.addEventListener('change', function() {
+                    window.languageManager.setLanguage(this.value);
+                });
+            }
+            
+            // Apply translations immediately
+            setTimeout(() => {
+                // Force a refresh of translations
+                if (window.languageManager) {
+                    window.languageManager.applyTranslations();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

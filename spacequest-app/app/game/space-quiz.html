@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Cosmic Knowledge Quiz</title>
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/space-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="quiz-container">
+        <header class="quiz-header">
+            <div class="header-left">
+                <a href="game-hub.html" class="back-btn">← Back to Command Center</a>
+                <div class="quiz-info">
+                    <h1>🧠 Space Science Quiz</h1>
+                    <p>Test your cosmic knowledge across the universe!</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="totalScore">0</span>
+                        <span class="stat-label">Total Score</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value" id="streakCount">0</span>
+                        <span class="stat-label">Streak</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="quiz-main">
+            <!-- Topic Selection Screen -->
+            <section id="topicSelection" class="content-section active">
+                <div class="topic-grid">
+                    <div class="topic-card" data-topic="solar-system">
+                        <div class="topic-icon">🪐</div>
+                        <h3>Solar System</h3>
+                        <p>Planets, moons, and our cosmic neighborhood</p>
+                        <div class="topic-stats">
+                            <span class="question-count">25 questions</span>
+                            <span class="difficulty easy">Easy</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Quiz</button>
+                    </div>
+
+                    <div class="topic-card" data-topic="stars-galaxies">
+                        <div class="topic-icon">⭐</div>
+                        <h3>Stars & Galaxies</h3>
+                        <p>Stellar formation, types, and galactic structures</p>
+                        <div class="topic-stats">
+                            <span class="question-count">30 questions</span>
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Quiz</button>
+                    </div>
+
+                    <div class="topic-card" data-topic="space-exploration">
+                        <div class="topic-icon">🚀</div>
+                        <h3>Space Exploration</h3>
+                        <p>Rockets, missions, and space technology</p>
+                        <div class="topic-stats">
+                            <span class="question-count">35 questions</span>
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Quiz</button>
+                    </div>
+
+                    <div class="topic-card" data-topic="physics">
+                        <div class="topic-icon">⚛️</div>
+                        <h3>Space Physics</h3>
+                        <p>Gravity, orbits, and cosmic phenomena</p>
+                        <div class="topic-stats">
+                            <span class="question-count">40 questions</span>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Quiz</button>
+                    </div>
+
+                    <div class="topic-card" data-topic="astrobiology">
+                        <div class="topic-icon">🧬</div>
+                        <h3>Astrobiology</h3>
+                        <p>Life in space and exoplanet research</p>
+                        <div class="topic-stats">
+                            <span class="question-count">20 questions</span>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Quiz</button>
+                    </div>
+
+                    <div class="topic-card featured" data-topic="mixed">
+                        <div class="featured-badge">🌟 Challenge</div>
+                        <div class="topic-icon">🌌</div>
+                        <h3>Cosmic Challenge</h3>
+                        <p>Mixed questions from all space topics</p>
+                        <div class="topic-stats">
+                            <span class="question-count">50 questions</span>
+                            <span class="difficulty expert">Expert</span>
+                        </div>
+                        <button class="start-quiz-btn">🚀 Start Challenge</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Game Screen -->
+            <section id="quizGame" class="content-section">
+                <div class="quiz-progress">
+                    <div class="progress-info">
+                        <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timeLeft">30</span>s
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="topic-badge" id="questionTopic">Solar System</div>
+                        <div class="difficulty-badge" id="questionDifficulty">Easy</div>
+                    </div>
+                    
+                    <div class="question-text" id="questionText">
+                        What is the largest planet in our solar system?
+                    </div>
+                    
+                    <div class="question-image" id="questionImage" style="display: none;">
+                        <!-- Optional image for questions -->
+                    </div>
+                    
+                    <div class="answers-grid" id="answersGrid">
+                        <!-- Answer options will be populated here -->
+                    </div>
+                    
+                    <div class="question-explanation" id="questionExplanation" style="display: none;">
+                        <!-- Explanation appears after answering -->
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="prevQuestion" class="nav-btn" disabled>← Previous</button>
+                    <button id="skipQuestion" class="skip-btn">Skip Question</button>
+                    <button id="nextQuestion" class="nav-btn" disabled>Next →</button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="quizResults" class="content-section">
+                <div class="results-container">
+                    <div class="results-header">
+                        <div class="results-icon" id="resultsIcon">🏆</div>
+                        <h2 id="resultsTitle">Quiz Complete!</h2>
+                        <p id="resultsMessage">Great job exploring the cosmos!</p>
+                    </div>
+                    
+                    <div class="score-breakdown">
+                        <div class="score-item">
+                            <span class="score-label">Correct Answers:</span>
+                            <span class="score-value" id="correctCount">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Total Questions:</span>
+                            <span class="score-value" id="totalCount">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Accuracy:</span>
+                            <span class="score-value" id="accuracyPercent">0%</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Points Earned:</span>
+                            <span class="score-value highlight" id="pointsEarned">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="achievements" id="achievementsSection">
+                        <!-- Achievements will be populated here -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button onclick="retryQuiz()" class="action-btn secondary">🔄 Retry Quiz</button>
+                        <button onclick="selectNewTopic()" class="action-btn primary">🎯 New Topic</button>
+                        <button onclick="returnToHub()" class="action-btn success">🚀 Command Center</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/space-quiz.js"></script>
+</body>
+</html>

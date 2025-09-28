@@ -1,0 +1,277 @@
+/* Space Theme Global Styles */
+body {
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.15) 0%, transparent 50%),
+        linear-gradient(135deg, #0c0e27 0%, #1a1a3e 25%, #2d1b69 50%, #0f0f23 100%);
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace;
+    min-height: 100vh;
+}
+
+/* Animated Stars Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 10s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Space UI Components */
+.space-card {
+    background: linear-gradient(145deg, rgba(15, 15, 35, 0.9), rgba(30, 30, 60, 0.8));
+    border: 2px solid rgba(120, 219, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.space-button {
+    background: linear-gradient(145deg, #4a90e2, #357abd);
+    border: 2px solid #5ba0f2;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.space-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+    background: linear-gradient(145deg, #5ba0f2, #4a90e2);
+}
+
+.space-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(74, 144, 226, 0.4);
+}
+
+/* Glowing Text Effect */
+.glow-text {
+    text-shadow: 
+        0 0 5px rgba(120, 219, 255, 0.5),
+        0 0 10px rgba(120, 219, 255, 0.3),
+        0 0 15px rgba(120, 219, 255, 0.2);
+}
+
+/* Floating Animation */
+.float-animation {
+    animation: spaceFloat 6s ease-in-out infinite;
+}
+
+@keyframes spaceFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-10px) rotate(1deg); }
+    66% { transform: translateY(5px) rotate(-1deg); }
+}
+
+/* Pulsing Glow */
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from {
+        box-shadow: 0 0 20px rgba(120, 219, 255, 0.3);
+    }
+    to {
+        box-shadow: 
+            0 0 25px rgba(120, 219, 255, 0.5),
+            0 0 35px rgba(120, 219, 255, 0.3);
+    }
+}
+
+/* Space Loading Spinner */
+.space-loader {
+    border: 3px solid rgba(120, 219, 255, 0.3);
+    border-top: 3px solid #78dbff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Cosmic Gradients */
+.cosmic-gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.cosmic-gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.cosmic-gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.cosmic-gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.cosmic-gradient-5 {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* Difficulty Indicators */
+.difficulty {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+
+.difficulty.easy {
+    background: linear-gradient(145deg, #43e97b, #38f9d7);
+    color: #0f0f23;
+    border-color: #43e97b;
+}
+
+.difficulty.medium {
+    background: linear-gradient(145deg, #f093fb, #f5576c);
+    color: white;
+    border-color: #f093fb;
+}
+
+.difficulty.hard {
+    background: linear-gradient(145deg, #fa709a, #fee140);
+    color: #0f0f23;
+    border-color: #fa709a;
+}
+
+.difficulty.expert {
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    color: white;
+    border-color: #667eea;
+    animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+
+/* Topic Icons */
+.topic-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    display: block;
+    animation: spaceFloat 4s ease-in-out infinite;
+}
+
+/* Featured Badge */
+.featured-badge {
+    position: absolute;
+    top: -8px;
+    right: 15px;
+    background: linear-gradient(145deg, #ff6b35, #f7931e);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Space Particles Effect */
+.particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(120, 219, 255, 0.6);
+    border-radius: 50%;
+    animation: particleFloat 15s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        font-size: 12px;
+    }
+    
+    .space-card {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .topic-icon {
+        font-size: 36px;
+    }
+    
+    .space-button {
+        padding: 10px 20px;
+        font-size: 8px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    body::before {
+        animation: none;
+    }
+}

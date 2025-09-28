@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Top Achievers</title>
+    <link rel="stylesheet" href="css/game-hub.css">
+    <link rel="stylesheet" href="css/achievers.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .language-selector select {
+            background-color: rgba(30, 30, 60, 0.8);
+            color: #fff;
+            border: 2px solid #4fc3f7;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .language-selector select:hover {
+            background-color: rgba(40, 40, 80, 0.9);
+            border-color: #29b6f6;
+        }
+        
+        @media (max-width: 768px) {
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        .achievers-footer {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(20, 30, 60, 0.7);
+            border-top: 2px solid #4fc3f7;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .update-info p {
+            margin: 8px 0;
+            color: #b3e5fc;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="achievers-container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </div>
+        
+        <!-- Header -->
+        <header class="achievers-header">
+            <div class="logo-section">
+                <h1>🌟 <span data-i18n="title">SpaceQuest</span> <span data-i18n="our_achievers">Our Achievers</span></h1>
+                <p data-i18n="weekly_champions">Our weekly cosmic champions making a difference!</p>
+                <div class="week-info">
+                    <span>Week of: <span id="currentWeek">September 22-28, 2025</span></span>
+                    <span><span data-i18n="next_update">Next update in</span>: <span id="timeUntilReset">2 days</span></span>
+                </div>
+            </div>
+            <button class="back-btn" onclick="window.location.href='game-hub.html'">
+                🚀 <span data-i18n="back_to_hub">Back to Hub</span>
+            </button>
+        </header>
+
+        <!-- Top Champion Highlight -->
+        <section class="top-champion">
+            <h2>🏆 <span data-i18n="champion_week">Champion of the Week</span></h2>
+            <div class="champion-card">
+                <div class="champion-image-container">
+                    <img src="https://i.pravatar.cc/300?img=1" alt="Top Champion" class="champion-image">
+                    <div class="champion-crown">👑</div>
+                </div>
+                <div class="champion-info">
+                    <h3 class="champion-name">CosmicCommander</h3>
+                    <p class="champion-score">2,350 points</p>
+                    <div class="achievement-badges">
+                        <span class="badge" title="Completed all missions">🎯</span>
+                        <span class="badge" title="Perfect quiz score">🧠</span>
+                        <span class="badge" title="Solar flare survivor">☀️</span>
+                        <span class="badge" title="5-day streak">🔥</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top 10 Cosmic Explorers -->
+        <section class="top-ten">
+            <h2>🚀 <span data-i18n="top_explorers">Top 10 Cosmic Explorers</span></h2>
+            <div class="top-achievers-grid">
+                <!-- Top Achiever 2 -->
+                <div class="achiever-card rank-2">
+                    <div class="rank-indicator">2</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=2" alt="Achiever 2" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">StarNavigator</h4>
+                        <p class="achiever-score">1,890 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 3 -->
+                <div class="achiever-card rank-3">
+                    <div class="rank-indicator">3</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=3" alt="Achiever 3" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">SpaceExplorer</h4>
+                        <p class="achiever-score">1,675 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 4 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">4</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=4" alt="Achiever 4" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">GalaxyGuardian</h4>
+                        <p class="achiever-score">1,540 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 5 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">5</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=5" alt="Achiever 5" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">AstroAce</h4>
+                        <p class="achiever-score">1,430 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 6 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">6</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=6" alt="Achiever 6" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">StellarScientist</h4>
+                        <p class="achiever-score">1,395 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 7 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">7</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=7" alt="Achiever 7" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">NebulaNinja</h4>
+                        <p class="achiever-score">1,280 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 8 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">8</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=8" alt="Achiever 8" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">QuasarQueen</h4>
+                        <p class="achiever-score">1,150 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 9 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">9</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=9" alt="Achiever 9" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">MeteorMaster</h4>
+                        <p class="achiever-score">1,080 points</p>
+                    </div>
+                </div>
+                
+                <!-- Top Achiever 10 -->
+                <div class="achiever-card">
+                    <div class="rank-indicator">10</div>
+                    <div class="achiever-image-container">
+                        <img src="https://i.pravatar.cc/200?img=10" alt="Achiever 10" class="achiever-image">
+                    </div>
+                    <div class="achiever-info">
+                        <h4 class="achiever-name">OrbitObserver</h4>
+                        <p class="achiever-score">1,025 points</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Honorable Mentions Section (40 more) -->
+        <section class="other-achievers">
+            <h2>✨ <span data-i18n="honorable_mentions">Honorable Mentions</span></h2>
+            <div class="other-achievers-grid">
+                <!-- Row 1 of honorable mentions -->
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">11</div>
+                    <img src="https://i.pravatar.cc/100?img=11" alt="Achiever 11" class="mini-image">
+                    <p class="mini-name">CometCatcher</p>
+                    <p class="mini-score">975 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">12</div>
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Achiever 12" class="mini-image">
+                    <p class="mini-name">VoyagerVelocity</p>
+                    <p class="mini-score">950 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">13</div>
+                    <img src="https://i.pravatar.cc/100?img=13" alt="Achiever 13" class="mini-image">
+                    <p class="mini-name">SaturnSeeker</p>
+                    <p class="mini-score">925 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">14</div>
+                    <img src="https://i.pravatar.cc/100?img=14" alt="Achiever 14" class="mini-image">
+                    <p class="mini-name">JupiterJumper</p>
+                    <p class="mini-score">900 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">15</div>
+                    <img src="https://i.pravatar.cc/100?img=15" alt="Achiever 15" class="mini-image">
+                    <p class="mini-name">PlutoPatrol</p>
+                    <p class="mini-score">875 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">16</div>
+                    <img src="https://i.pravatar.cc/100?img=16" alt="Achiever 16" class="mini-image">
+                    <p class="mini-name">MarsMiner</p>
+                    <p class="mini-score">850 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">17</div>
+                    <img src="https://i.pravatar.cc/100?img=17" alt="Achiever 17" class="mini-image">
+                    <p class="mini-name">NeptuneNavigator</p>
+                    <p class="mini-score">825 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">18</div>
+                    <img src="https://i.pravatar.cc/100?img=18" alt="Achiever 18" class="mini-image">
+                    <p class="mini-name">MercuryMission</p>
+                    <p class="mini-score">800 pts</p>
+                </div>
+                
+                <!-- Row 2 of honorable mentions -->
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">19</div>
+                    <img src="https://i.pravatar.cc/100?img=19" alt="Achiever 19" class="mini-image">
+                    <p class="mini-name">VenusVoyager</p>
+                    <p class="mini-score">775 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">20</div>
+                    <img src="https://i.pravatar.cc/100?img=20" alt="Achiever 20" class="mini-image">
+                    <p class="mini-name">EarthExplorer</p>
+                    <p class="mini-score">750 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">21</div>
+                    <img src="https://i.pravatar.cc/100?img=21" alt="Achiever 21" class="mini-image">
+                    <p class="mini-name">AsteroidAce</p>
+                    <p class="mini-score">725 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">22</div>
+                    <img src="https://i.pravatar.cc/100?img=22" alt="Achiever 22" class="mini-image">
+                    <p class="mini-name">BlackHoleBuster</p>
+                    <p class="mini-score">700 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">23</div>
+                    <img src="https://i.pravatar.cc/100?img=23" alt="Achiever 23" class="mini-image">
+                    <p class="mini-name">StarDust</p>
+                    <p class="mini-score">675 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">24</div>
+                    <img src="https://i.pravatar.cc/100?img=24" alt="Achiever 24" class="mini-image">
+                    <p class="mini-name">MoonWalker</p>
+                    <p class="mini-score">650 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">25</div>
+                    <img src="https://i.pravatar.cc/100?img=25" alt="Achiever 25" class="mini-image">
+                    <p class="mini-name">CosmicCadet</p>
+                    <p class="mini-score">625 pts</p>
+                </div>
+                
+                <div class="mini-achiever-card">
+                    <div class="mini-rank">26</div>
+                    <img src="https://i.pravatar.cc/100?img=26" alt="Achiever 26" class="mini-image">
+                    <p class="mini-name">SolarSurfer</p>
+                    <p class="mini-score">600 pts</p>
+                </div>
+                
+                <!-- Additional achievers would go here (27-50) -->
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="achievers-footer">
+            <p>Weekly achievers board automatically updates every Sunday at midnight!</p>
+            <p>Complete more missions and tasks to earn your place among the stars!</p>
+            <button class="back-btn" onclick="window.location.href='game-hub.html'">
+                🚀 Back to Game Hub
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current week
+            const now = new Date();
+            const weekStart = new Date(now);
+            weekStart.setDate(now.getDate() - now.getDay());
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekStart.getDate() + 6);
+            
+            const options = { month: 'long', day: 'numeric' };
+            const weekRangeText = `${weekStart.toLocaleDateString('en-US', options)} - ${weekEnd.toLocaleDateString('en-US', options)}, ${weekEnd.getFullYear()}`;
+            
+            document.getElementById('currentWeek').textContent = weekRangeText;
+            
+            // Calculate time until reset (next Sunday at midnight)
+            const nextReset = new Date(weekEnd);
+            nextReset.setDate(weekEnd.getDate() + 1); // Next Sunday
+            nextReset.setHours(0, 0, 0, 0); // Midnight
+            
+            const timeUntilReset = nextReset - now;
+            const daysUntilReset = Math.floor(timeUntilReset / (1000 * 60 * 60 * 24));
+            const hoursUntilReset = Math.floor((timeUntilReset % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            let resetText = '';
+            if (daysUntilReset > 0) {
+                resetText += `${daysUntilReset} day${daysUntilReset > 1 ? 's' : ''}`;
+            }
+            if (hoursUntilReset > 0 || daysUntilReset === 0) {
+                if (daysUntilReset > 0) resetText += ' and ';
+                resetText += `${hoursUntilReset} hour${hoursUntilReset > 1 ? 's' : ''}`;
+            }
+            
+            document.getElementById('timeUntilReset').textContent = resetText;
+            
+            // Apply animations to achiever cards
+            const achieverCards = document.querySelectorAll('.achiever-card, .mini-achiever-card');
+            achieverCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.classList.add('fade-in');
+            });
+            
+            // Add shimmer effect to champion image
+            const championImage = document.querySelector('.champion-image');
+            if (championImage) {
+                setInterval(() => {
+                    championImage.classList.add('shimmer');
+                    setTimeout(() => {
+                        championImage.classList.remove('shimmer');
+                    }, 2000);
+                }, 5000);
+            }
+            
+            // Auto-refresh page once per day to ensure fresh data
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const timeToMidnight = midnight - now;
+            
+            // Set a timeout to refresh the page at midnight
+            setTimeout(() => {
+                window.location.reload();
+            }, timeToMidnight);
+        });
+    </script>
+    
+    <!-- Footer with update information -->
+    <footer class="achievers-footer">
+        <div class="update-info">
+            <p data-i18n="weekly_update">The weekly achievers board automatically updates every Sunday at midnight!</p>
+            <p data-i18n="complete_more">Complete more missions and tasks to secure your place among the stars!</p>
+        </div>
+    </footer>
+    
+    <!-- Load language system -->
+    <script src="js/language.js"></script>
+    <script src="js/language-test.js"></script>
+    
+    <script>
+        // Initialize language manager after page is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Language selector functionality
+            const languageSelector = document.getElementById('languageSelect');
+            
+            // Set initial value based on saved language
+            const savedLang = localStorage.getItem('spacequest-lang') || 'en';
+            if (languageSelector) {
+                languageSelector.value = savedLang;
+                
+                // Add change event listener
+                languageSelector.addEventListener('change', function() {
+                    window.languageManager.setLanguage(this.value);
+                });
+            }
+            
+            // Apply translations immediately
+            setTimeout(() => {
+                // Force a refresh of translations
+                if (window.languageManager) {
+                    window.languageManager.applyTranslations();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

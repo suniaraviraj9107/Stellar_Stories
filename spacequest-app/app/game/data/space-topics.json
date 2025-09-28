@@ -1,0 +1,79 @@
+{
+  "spaceTopics": [
+    {
+      "id": "solar-system",
+      "name": "Solar System Explorer",
+      "description": "Discover planets, moons, and celestial bodies in our cosmic neighborhood",
+      "icon": "🪐",
+      "color": "#FF9800",
+      "levels": 5,
+      "unlockPoints": 0,
+      "learningObjectives": [
+        "Learn about the 8 planets",
+        "Understand planetary orbits",
+        "Explore moons and asteroids",
+        "Study the Sun and its properties"
+      ]
+    },
+    {
+      "id": "space-station",
+      "name": "Space Station Commander",
+      "description": "Manage and operate spacecraft and space stations",
+      "icon": "🛰️",
+      "color": "#2196F3",
+      "levels": 4,
+      "unlockPoints": 50,
+      "learningObjectives": [
+        "Understand space station operations",
+        "Learn about life in zero gravity",
+        "Study spacecraft systems",
+        "Practice mission planning"
+      ]
+    },
+    {
+      "id": "rocket-engineering",
+      "name": "Rocket Engineer",
+      "description": "Design and build rockets for space exploration",
+      "icon": "🚀",
+      "color": "#E91E63",
+      "levels": 6,
+      "unlockPoints": 100,
+      "learningObjectives": [
+        "Learn rocket science principles",
+        "Understand propulsion systems",
+        "Study aerospace materials",
+        "Practice launch calculations"
+      ]
+    },
+    {
+      "id": "galaxy-exploration",
+      "name": "Galaxy Explorer", 
+      "description": "Journey through stars, nebulae, and distant galaxies",
+      "icon": "🌌",
+      "color": "#9C27B0",
+      "levels": 4,
+      "unlockPoints": 150,
+      "learningObjectives": [
+        "Discover star formations",
+        "Learn about galaxy types",
+        "Study cosmic phenomena", 
+        "Explore deep space objects"
+      ]
+    },
+    {
+      "id": "solar-flares",
+      "name": "Solar Flare Survival",
+      "description": "Protect Earth from dangerous solar storms and space weather",
+      "icon": "☀️",
+      "color": "#FF5722",
+      "levels": 3,
+      "unlockPoints": 75,
+      "learningObjectives": [
+        "Understand solar activity",
+        "Learn about space weather",
+        "Study magnetic fields",
+        "Practice emergency protocols"
+      ]
+    }
+  ]
+}

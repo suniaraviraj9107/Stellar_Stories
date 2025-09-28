@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Solar System Explorer</title>
+    <link rel="stylesheet" href="css/space-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Solar System Explorer Styles */
+        .solar-explorer-container {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #000011 70%, #000000 100%);
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+        }
+
+        .explorer-header {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 69, 0, 0.2));
+            border-bottom: 2px solid rgba(255, 140, 0, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-title {
+            color: #FF8C00;
+            font-size: 18px;
+            text-shadow: 0 3px 10px rgba(255, 140, 0, 0.5);
+        }
+
+        .back-btn {
+            background: linear-gradient(145deg, #FF4500, #FF6347);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .restart-btn {
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: linear-gradient(145deg, rgba(33, 150, 243, 0.2), rgba(33, 150, 243, 0.1));
+            border: 2px solid rgba(33, 150, 243, 0.3);
+            color: #2196F3;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(145deg, #2196F3, #1976D2);
+            color: white;
+            border-color: #2196F3;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .game-section {
+            display: none;
+            padding: 20px;
+        }
+
+        .game-section.active {
+            display: block;
+        }
+
+        /* Solar Sorter Game Styles */
+        .solar-sorter-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .solar-system {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: radial-gradient(circle at center, rgba(255, 140, 0, 0.1) 0%, transparent 50%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sun {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FFD700, #FF8C00);
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            animation: sunGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.9); }
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-1 { width: 120px; height: 120px; }
+        .orbit-2 { width: 160px; height: 160px; }
+        .orbit-3 { width: 200px; height: 200px; }
+        .orbit-4 { width: 240px; height: 240px; }
+        .orbit-5 { width: 280px; height: 280px; }
+        .orbit-6 { width: 320px; height: 320px; }
+        .orbit-7 { width: 360px; height: 360px; }
+        .orbit-8 { width: 400px; height: 400px; }
+
+        .planet {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .planet:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .planet.placed {
+            cursor: default;
+            animation: planetPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes planetPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .planet-mercury { background: #8C7853; color: #8C7853; }
+        .planet-venus { background: #FFC649; color: #FFC649; }
+        .planet-earth { background: #6B93D6; color: #6B93D6; }
+        .planet-mars { background: #C1440E; color: #C1440E; }
+        .planet-jupiter { background: #D8CA9D; color: #D8CA9D; }
+        .planet-saturn { background: #FAD5A5; color: #FAD5A5; }
+        .planet-uranus { background: #4FD0E3; color: #4FD0E3; }
+        .planet-neptune { background: #4B70DD; color: #4B70DD; }
+
+        .planet-box {
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .planet-box h3 {
+            color: #FF8C00;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .planet-token {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .planet-token:hover {
+            border-color: rgba(255, 140, 0, 0.5);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.2);
+        }
+
+        .planet-token.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .planet-token .planet {
+            position: static;
+            margin: 0;
+        }
+
+        .planet-name {
+            font-size: 8px;
+            color: #ccc;
+        }
+
+        .question-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .question-box {
+            background: linear-gradient(145deg, #1a1a3e, #2d1b69);
+            border: 3px solid #FF8C00;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: questionPop 0.5s ease-out;
+        }
+
+        @keyframes questionPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .question-text {
+            color: #FF8C00;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(145deg, rgba(33, 150, 243, 0.2), rgba(33, 150, 243, 0.1));
+            border: 2px solid rgba(33, 150, 243, 0.3);
+            color: #2196F3;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            background: linear-gradient(145deg, rgba(33, 150, 243, 0.3), rgba(33, 150, 243, 0.2));
+            transform: translateX(5px);
+        }
+
+        .message-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 10px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .completion-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1002;
+        }
+
+        .completion-box {
+            background: linear-gradient(145deg, #1a1a3e, #2d1b69);
+            border: 3px solid #4CAF50;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            animation: completionCelebrate 0.8s ease-out;
+        }
+
+        @keyframes completionCelebrate {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .completion-title {
+            color: #4CAF50;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .completion-message {
+            color: #ccc;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Story Book Styles */
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .story-book {
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .story-page {
+            display: none;
+        }
+
+        .story-page.active {
+            display: block;
+            animation: pageSlide 0.5s ease-out;
+        }
+
+        @keyframes pageSlide {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-number {
+            color: #FF8C00;
+            font-size: 10px;
+        }
+
+        .story-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(145deg, #FF4500, #FF6347);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 7px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .story-content {
+            color: #ccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .story-content h3 {
+            color: #FF8C00;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(255, 140, 0, 0.5);
+        }
+
+        .story-content p {
+            margin-bottom: 15px;
+        }
+
+        .solar-facts {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .solar-facts h4 {
+            color: #FF8C00;
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
+
+        .solar-facts ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .solar-facts li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .solar-facts li::before {
+            content: "🌟";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .solar-sorter-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .solar-system {
+                height: 400px;
+            }
+            
+            .planet-box {
+                height: 300px;
+            }
+            
+            .explorer-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .game-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="solar-explorer-container">
+        <header class="explorer-header">
+            <a href="game-hub.html" class="back-btn">← Back to Dashboard</a>
+            <h1 class="header-title">🌞 Solar System Explorer Academy</h1>
+            <button class="restart-btn" onclick="solarSorter.restartGame()">🔄 Restart Game</button>
+        </header>
+
+        <div class="game-tabs">
+            <button class="tab-btn active" onclick="switchTab('story')">📖 Story Book</button>
+            <button class="tab-btn" onclick="switchTab('sorter')">🎮 Solar Sorter Game</button>
+            <button class="tab-btn" onclick="switchTab('quiz')">🧠 Planet Quiz</button>
+        </div>
+
+        <!-- Story Book Section -->
+        <div id="storySection" class="game-section active">
+            <div class="story-container">
+                <div class="story-book">
+                    <div class="story-page active" data-page="1">
+                        <div class="page-header">
+                            <span class="page-number">Page 1 of 4</span>
+                            <div class="story-nav">
+                                <button class="nav-btn" onclick="prevPage()" disabled>← Previous</button>
+                                <button class="nav-btn" onclick="nextPage()">Next →</button>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <h3>Welcome to Our Solar System!</h3>
+                            <p>Our solar system is like a cosmic family with the Sun as the parent and eight planets as children, each with unique personalities and characteristics.</p>
+                            
+                            <div class="solar-facts">
+                                <h4>🌟 Amazing Solar System Facts:</h4>
+                                <ul>
+                                    <li>The Sun contains 99.86% of all the mass in our solar system</li>
+                                    <li>Our solar system formed 4.6 billion years ago</li>
+                                    <li>The solar system spans about 100,000 astronomical units</li>
+                                    <li>Light from the Sun takes 8 minutes to reach Earth</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Let's embark on a journey to discover each planet, starting from the innermost Mercury all the way to distant Neptune!</p>
+                        </div>
+                    </div>
+
+                    <div class="story-page" data-page="2">
+                        <div class="page-header">
+                            <span class="page-number">Page 2 of 4</span>
+                            <div class="story-nav">
+                                <button class="nav-btn" onclick="prevPage()">← Previous</button>
+                                <button class="nav-btn" onclick="nextPage()">Next →</button>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <h3>The Inner Planets (Rocky Worlds)</h3>
+                            <p>The first four planets closest to the Sun are called terrestrial planets because they have solid, rocky surfaces like Earth.</p>
+                            
+                            <div class="solar-facts">
+                                <h4>🪐 Meet the Inner Planets:</h4>
+                                <ul>
+                                    <li><strong>Mercury:</strong> The speedster - completes an orbit in just 88 Earth days</li>
+                                    <li><strong>Venus:</strong> The hottest planet with temperatures of 462°C</li>
+                                    <li><strong>Earth:</strong> The only known planet with life and liquid water</li>
+                                    <li><strong>Mars:</strong> The red planet with the largest volcano in the solar system</li>
+                                </ul>
+                            </div>
+                            
+                            <p>These rocky planets are smaller than the outer giants but each tells a fascinating story of planetary formation and evolution.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-page" data-page="3">
+                        <div class="page-header">
+                            <span class="page-number">Page 3 of 4</span>
+                            <div class="story-nav">
+                                <button class="nav-btn" onclick="prevPage()">← Previous</button>
+                                <button class="nav-btn" onclick="nextPage()">Next →</button>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <h3>The Outer Planets (Gas Giants)</h3>
+                            <p>Beyond Mars lies the asteroid belt, and beyond that, four magnificent gas giant planets that dwarf their inner cousins.</p>
+                            
+                            <div class="solar-facts">
+                                <h4>🌌 The Mighty Gas Giants:</h4>
+                                <ul>
+                                    <li><strong>Jupiter:</strong> The giant protector with over 80 moons</li>
+                                    <li><strong>Saturn:</strong> The ringed beauty with spectacular ice rings</li>
+                                    <li><strong>Uranus:</strong> The tilted ice giant that rolls on its side</li>
+                                    <li><strong>Neptune:</strong> The windy world with storms faster than sound</li>
+                                </ul>
+                            </div>
+                            
+                            <p>These giants are made mostly of hydrogen and helium, with cores of rock and ice buried deep within their massive atmospheres.</p>
+                        </div>
+                    </div>
+
+                    <div class="story-page" data-page="4">
+                        <div class="page-header">
+                            <span class="page-number">Page 4 of 4</span>
+                            <div class="story-nav">
+                                <button class="nav-btn" onclick="prevPage()">← Previous</button>
+                                <button class="nav-btn" onclick="nextPage()" disabled>Next →</button>
+                            </div>
+                        </div>
+                        <div class="story-content">
+                            <h3>Your Mission as a Solar System Explorer</h3>
+                            <p>Now that you've learned about our cosmic neighborhood, it's time to put your knowledge to the test!</p>
+                            
+                            <div class="solar-facts">
+                                <h4>🎯 Your Explorer Challenges:</h4>
+                                <ul>
+                                    <li>Play the Solar Sorter game to place planets in correct order</li>
+                                    <li>Answer quiz questions to unlock planetary secrets</li>
+                                    <li>Learn fascinating facts about each celestial body</li>
+                                    <li>Become a certified Solar System Expert!</li>
+                                </ul>
+                            </div>
+                            
+                            <p>Remember: Each planet has its own story, and together they form the beautiful symphony of our solar system. Good luck, young explorer!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solar Sorter Game Section -->
+        <div id="sorterSection" class="game-section">
+            <div class="solar-sorter-container">
+                <div class="solar-system">
+                    <div class="sun">☀️</div>
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-3"></div>
+                    <div class="orbit orbit-4"></div>
+                    <div class="orbit orbit-5"></div>
+                    <div class="orbit orbit-6"></div>
+                    <div class="orbit orbit-7"></div>
+                    <div class="orbit orbit-8"></div>
+                </div>
+
+                <div class="planet-box">
+                    <h3>🪐 Planet Tokens</h3>
+                    <div class="planet-tokens">
+                        <div class="planet-token" data-planet="mercury" data-orbit="1">
+                            <div class="planet planet-mercury"></div>
+                            <span class="planet-name">Mercury</span>
+                        </div>
+                        <div class="planet-token" data-planet="venus" data-orbit="2">
+                            <div class="planet planet-venus"></div>
+                            <span class="planet-name">Venus</span>
+                        </div>
+                        <div class="planet-token" data-planet="earth" data-orbit="3">
+                            <div class="planet planet-earth"></div>
+                            <span class="planet-name">Earth</span>
+                        </div>
+                        <div class="planet-token" data-planet="mars" data-orbit="4">
+                            <div class="planet planet-mars"></div>
+                            <span class="planet-name">Mars</span>
+                        </div>
+                        <div class="planet-token" data-planet="jupiter" data-orbit="5">
+                            <div class="planet planet-jupiter"></div>
+                            <span class="planet-name">Jupiter</span>
+                        </div>
+                        <div class="planet-token" data-planet="saturn" data-orbit="6">
+                            <div class="planet planet-saturn"></div>
+                            <span class="planet-name">Saturn</span>
+                        </div>
+                        <div class="planet-token" data-planet="uranus" data-orbit="7">
+                            <div class="planet planet-uranus"></div>
+                            <span class="planet-name">Uranus</span>
+                        </div>
+                        <div class="planet-token" data-planet="neptune" data-orbit="8">
+                            <div class="planet planet-neptune"></div>
+                            <span class="planet-name">Neptune</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="game-section">
+            <div class="story-container">
+                <div class="story-book">
+                    <div class="story-content">
+                        <h3>🧠 Solar System Quiz Challenge</h3>
+                        <p>Test your knowledge about our amazing solar system!</p>
+                        
+                        <div class="quiz-stats">
+                            <p>Correct Answers: <span id="correctCount">0</span></p>
+                            <p>Total Questions: <span id="totalQuestions">0</span></p>
+                            <p>Accuracy: <span id="accuracy">0%</span></p>
+                        </div>
+                        
+                        <div id="quizContent">
+                            <p>Click "Start Quiz" to begin your solar system knowledge test!</p>
+                            <button class="restart-btn" onclick="startQuiz()" style="margin-top: 20px;">🚀 Start Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlays -->
+        <div class="question-overlay" id="questionOverlay">
+            <div class="question-box">
+                <div class="question-text" id="questionText"></div>
+                <div id="answerButtons"></div>
+            </div>
+        </div>
+
+        <div class="message-overlay" id="messageOverlay"></div>
+
+        <div class="completion-overlay" id="completionOverlay">
+            <div class="completion-box">
+                <div class="completion-title">🎉 Congratulations!</div>
+                <div class="completion-message">
+                    You've successfully arranged all planets in their correct orbits!<br>
+                    You're now a certified Solar System Explorer! 🌟
+                </div>
+                <button class="restart-btn" onclick="solarSorter.restartGame()">🔄 Play Again</button>
+                <button class="tab-btn" onclick="switchTab('quiz')" style="margin-left: 15px;">🧠 Try Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Solar Sorter Game Logic
+        class SolarSorter {
+            constructor() {
+                this.currentOrbit = 1;
+                this.placedPlanets = 0;
+                this.totalPlanets = 8;
+                this.startTime = Date.now(); // Track game start time
+                
+                this.questions = {
+                    mercury: [
+                        {
+                            question: "Which planet is closest to the Sun?",
+                            answers: ["Mercury", "Venus", "Earth", "Mars"],
+                            correct: 0
+                        },
+                        {
+                            question: "How long is a year on Mercury?",
+                            answers: ["365 days", "88 days", "225 days", "687 days"],
+                            correct: 1
+                        }
+                    ],
+                    venus: [
+                        {
+                            question: "Which planet is the hottest in our solar system?",
+                            answers: ["Mercury", "Venus", "Mars", "Jupiter"],
+                            correct: 1
+                        },
+                        {
+                            question: "Venus rotates in which direction?",
+                            answers: ["Same as Earth", "Backwards (retrograde)", "It doesn't rotate", "Sideways"],
+                            correct: 1
+                        }
+                    ],
+                    earth: [
+                        {
+                            question: "What makes Earth unique among planets?",
+                            answers: ["It has rings", "It has liquid water and life", "It's the largest", "It's made of gas"],
+                            correct: 1
+                        },
+                        {
+                            question: "How many moons does Earth have?",
+                            answers: ["0", "1", "2", "4"],
+                            correct: 1
+                        }
+                    ],
+                    mars: [
+                        {
+                            question: "Why is Mars called the 'Red Planet'?",
+                            answers: ["It's always hot", "Iron oxide (rust) on its surface", "It has red rocks", "It reflects red light"],
+                            correct: 1
+                        },
+                        {
+                            question: "What is the largest volcano on Mars called?",
+                            answers: ["Olympus Mons", "Mount Everest", "Valles Marineris", "Hellas Basin"],
+                            correct: 0
+                        }
+                    ],
+                    jupiter: [
+                        {
+                            question: "What is Jupiter famous for?",
+                            answers: ["Its rings", "Being the largest planet", "Having no moons", "Being closest to Earth"],
+                            correct: 1
+                        },
+                        {
+                            question: "Jupiter's Great Red Spot is:",
+                            answers: ["A mountain", "A giant storm", "A crater", "A moon"],
+                            correct: 1
+                        }
+                    ],
+                    saturn: [
+                        {
+                            question: "What is Saturn most famous for?",
+                            answers: ["Its size", "Its beautiful rings", "Its color", "Its moons"],
+                            correct: 1
+                        },
+                        {
+                            question: "Saturn is made mostly of:",
+                            answers: ["Rock", "Ice", "Hydrogen and Helium", "Iron"],
+                            correct: 2
+                        }
+                    ],
+                    uranus: [
+                        {
+                            question: "What is unique about Uranus's rotation?",
+                            answers: ["It spins backwards", "It rotates on its side", "It doesn't rotate", "It rotates very fast"],
+                            correct: 1
+                        },
+                        {
+                            question: "What type of planet is Uranus?",
+                            answers: ["Rocky planet", "Gas giant", "Ice giant", "Dwarf planet"],
+                            correct: 2
+                        }
+                    ],
+                    neptune: [
+                        {
+                            question: "What is Neptune known for?",
+                            answers: ["Being closest to the Sun", "Having the fastest winds", "Having no atmosphere", "Being the smallest planet"],
+                            correct: 1
+                        },
+                        {
+                            question: "How was Neptune discovered?",
+                            answers: ["By telescope observation", "By mathematical prediction", "By spacecraft", "By accident"],
+                            correct: 1
+                        }
+                    ]
+                };
+
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                document.querySelectorAll('.planet-token').forEach(token => {
+                    token.addEventListener('click', (e) => this.handlePlanetClick(e));
+                });
+            }
+
+            handlePlanetClick(event) {
+                const token = event.currentTarget;
+                if (token.classList.contains('used')) return;
+
+                const planet = token.dataset.planet;
+                const requiredOrbit = parseInt(token.dataset.orbit);
+
+                if (requiredOrbit !== this.currentOrbit) {
+                    this.showMessage(`This planet belongs to orbit ${requiredOrbit}. Place planets in order from 1 to 8!`, 'error');
+                    return;
+                }
+
+                this.askQuestion(planet, token);
+            }
+
+            askQuestion(planet, token) {
+                const questions = this.questions[planet];
+                const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+
+                const overlay = document.getElementById('questionOverlay');
+                const questionText = document.getElementById('questionText');
+                const answerButtons = document.getElementById('answerButtons');
+
+                questionText.textContent = randomQuestion.question;
+                
+                answerButtons.innerHTML = '';
+                randomQuestion.answers.forEach((answer, index) => {
+                    const button = document.createElement('button');
+                    button.className = 'answer-btn';
+                    button.textContent = answer;
+                    button.onclick = () => this.checkAnswer(index, randomQuestion.correct, planet, token);
+                    answerButtons.appendChild(button);
+                });
+
+                overlay.style.display = 'flex';
+            }
+
+            checkAnswer(selected, correct, planet, token) {
+                const overlay = document.getElementById('questionOverlay');
+                overlay.style.display = 'none';
+
+                if (selected === correct) {
+                    this.placePlanet(planet, token);
+                    this.showMessage('Correct! Planet placed successfully! 🎉', 'success');
+                } else {
+                    this.showMessage('Wrong answer! Try again! ❌', 'error');
+                }
+            }
+
+            placePlanet(planet, token) {
+                const orbit = document.querySelector(`.orbit-${this.currentOrbit}`);
+                const planetElement = document.createElement('div');
+                
+                planetElement.className = `planet planet-${planet} placed`;
+                planetElement.style.position = 'absolute';
+                planetElement.style.top = '0px';
+                planetElement.style.left = '50%';
+                planetElement.style.transform = 'translateX(-50%)';
+                
+                orbit.appendChild(planetElement);
+                
+                token.classList.add('used');
+                this.placedPlanets++;
+                this.currentOrbit++;
+
+                if (this.placedPlanets === this.totalPlanets) {
+                    setTimeout(() => {
+                        // Track performance for game completion
+                        const endTime = Date.now();
+                        const completionTime = endTime - (this.startTime || endTime);
+                        
+                        if (typeof window.trackStudentPerformance === 'function') {
+                            window.trackStudentPerformance('solar', {
+                                score: 100, // Perfect completion of Solar Sorter
+                                maxScore: 100,
+                                completionTime: completionTime,
+                                tasksCompleted: ['Solar Sorter Game Completion']
+                            });
+                        }
+                        
+                        // Update game progress in hub
+                        if (typeof window.updateGameProgress === 'function') {
+                            window.updateGameProgress('solar', 35); // 35% for game completion
+                        }
+                        
+                        document.getElementById('completionOverlay').style.display = 'flex';
+                    }, 1000);
+                }
+            }
+
+            showMessage(text, type) {
+                const messageOverlay = document.getElementById('messageOverlay');
+                messageOverlay.textContent = text;
+                messageOverlay.style.display = 'block';
+                messageOverlay.style.background = type === 'success' 
+                    ? 'linear-gradient(145deg, #4CAF50, #45a049)'
+                    : 'linear-gradient(145deg, #F44336, #D32F2F)';
+
+                setTimeout(() => {
+                    messageOverlay.style.display = 'none';
+                }, 2000);
+            }
+
+            restartGame() {
+                // Reset game state
+                this.currentOrbit = 1;
+                this.placedPlanets = 0;
+                this.startTime = Date.now(); // Reset timer
+
+                // Remove placed planets
+                document.querySelectorAll('.orbit .planet').forEach(p => p.remove());
+                
+                // Reset token states
+                document.querySelectorAll('.planet-token').forEach(token => {
+                    token.classList.remove('used');
+                });
+
+                // Hide overlays
+                document.getElementById('completionOverlay').style.display = 'none';
+                document.getElementById('questionOverlay').style.display = 'none';
+
+                this.showMessage('Game restarted! Place Mercury in orbit 1 to begin! 🚀', 'success');
+            }
+        }
+
+        // Story Book Navigation
+        let currentStoryPage = 1;
+        const totalStoryPages = 4;
+
+        function nextPage() {
+            if (currentStoryPage < totalStoryPages) {
+                document.querySelector(`.story-page[data-page="${currentStoryPage}"]`).classList.remove('active');
+                currentStoryPage++;
+                document.querySelector(`.story-page[data-page="${currentStoryPage}"]`).classList.add('active');
+                updateNavButtons();
+                
+                // Track story completion
+                if (currentStoryPage === totalStoryPages) {
+                    if (typeof window.trackStudentPerformance === 'function') {
+                        window.trackStudentPerformance('solar', {
+                            score: 4,
+                            maxScore: 4,
+                            completionTime: null,
+                            tasksCompleted: ['Read All 4 Story Chapters']
+                        });
+                    }
+                    
+                    if (typeof window.updateGameProgress === 'function') {
+                        const currentProgress = parseInt(localStorage.getItem('game-progress-solar') || '0');
+                        window.updateGameProgress('solar', Math.min(100, currentProgress + 25)); // +25% for story completion
+                    }
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        alert('🎉 Congratulations! You completed the entire Solar System story! Check your progress in the game hub.');
+                    }, 500);
+                }
+            }
+        }
+
+        function prevPage() {
+            if (currentStoryPage > 1) {
+                document.querySelector(`.story-page[data-page="${currentStoryPage}"]`).classList.remove('active');
+                currentStoryPage--;
+                document.querySelector(`.story-page[data-page="${currentStoryPage}"]`).classList.add('active');
+                updateNavButtons();
+            }
+        }
+
+        function updateNavButtons() {
+            const prevBtn = document.querySelector('.story-page.active .nav-btn');
+            const nextBtn = document.querySelector('.story-page.active .nav-btn:last-child');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.textContent.includes('Previous')) {
+                    btn.disabled = currentStoryPage === 1;
+                }
+                if (btn.textContent.includes('Next')) {
+                    btn.disabled = currentStoryPage === totalStoryPages;
+                }
+            });
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show corresponding section
+            document.querySelectorAll('.game-section').forEach(section => section.classList.remove('active'));
+            
+            switch(tabName) {
+                case 'story':
+                    document.getElementById('storySection').classList.add('active');
+                    break;
+                case 'sorter':
+                    document.getElementById('sorterSection').classList.add('active');
+                    break;
+                case 'quiz':
+                    document.getElementById('quizSection').classList.add('active');
+                    break;
+            }
+        }
+
+        // Quiz Functionality
+        let quizQuestions = [];
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let quizActive = false;
+
+        function startQuiz() {
+            // Compile all questions from the game
+            quizQuestions = [];
+            Object.values(solarSorter.questions).forEach(planetQuestions => {
+                quizQuestions.push(...planetQuestions);
+            });
+            
+            // Shuffle questions
+            quizQuestions = quizQuestions.sort(() => Math.random() - 0.5).slice(0, 8);
+            
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            quizActive = true;
+            
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const question = quizQuestions[currentQuizQuestion];
+            const quizContent = document.getElementById('quizContent');
+            
+            quizContent.innerHTML = `
+                <div class="question-text" style="color: #FF8C00; font-size: 12px; margin-bottom: 20px;">
+                    Question ${currentQuizQuestion + 1} of ${quizQuestions.length}
+                </div>
+                <div class="question-text" style="margin-bottom: 25px;">
+                    ${question.question}
+                </div>
+                <div class="quiz-answers">
+                    ${question.answers.map((answer, index) => 
+                        `<button class="answer-btn" onclick="answerQuizQuestion(${index})" style="margin-bottom: 10px;">
+                            ${answer}
+                        </button>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        function answerQuizQuestion(selectedIndex) {
+            const question = quizQuestions[currentQuizQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                quizScore++;
+            }
+            
+            // Update stats
+            document.getElementById('correctCount').textContent = quizScore;
+            document.getElementById('accuracy').textContent = Math.round((quizScore / (currentQuizQuestion + 1)) * 100) + '%';
+            
+            // Show feedback
+            const feedback = isCorrect ? '✅ Correct!' : '❌ Wrong!';
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML += `<div style="color: ${isCorrect ? '#4CAF50' : '#F44336'}; margin-top: 15px; font-size: 10px;">${feedback}</div>`;
+            
+            currentQuizQuestion++;
+            
+            if (currentQuizQuestion < quizQuestions.length) {
+                setTimeout(() => showQuizQuestion(), 1500);
+            } else {
+                setTimeout(() => endQuiz(), 1500);
+            }
+        }
+
+        function endQuiz() {
+            const accuracy = Math.round((quizScore / quizQuestions.length) * 100);
+            const quizContent = document.getElementById('quizContent');
+            
+            // Track quiz performance
+            if (typeof window.trackStudentPerformance === 'function') {
+                window.trackStudentPerformance('solar', {
+                    score: quizScore,
+                    maxScore: quizQuestions.length,
+                    completionTime: null,
+                    tasksCompleted: ['Planet Knowledge Quiz']
+                });
+            }
+            
+            // Update overall progress based on quiz score
+            let progressIncrease = 25; // Base for quiz completion
+            if (accuracy >= 90) {
+                progressIncrease = 40; // Bonus for excellent performance
+            } else if (accuracy >= 75) {
+                progressIncrease = 35;
+            } else if (accuracy >= 50) {
+                progressIncrease = 30;
+            }
+            
+            if (typeof window.updateGameProgress === 'function') {
+                // Get current progress and add quiz progress
+                const currentProgress = parseInt(localStorage.getItem('game-progress-solar') || '0');
+                window.updateGameProgress('solar', Math.min(100, currentProgress + progressIncrease));
+            }
+            
+            let message = '';
+            if (accuracy >= 90) {
+                message = '🏆 Outstanding! You\'re a Solar System Master!';
+            } else if (accuracy >= 75) {
+                message = '⭐ Excellent work! You know your planets well!';
+            } else if (accuracy >= 50) {
+                message = '🚀 Good job! Keep learning about space!';
+            } else {
+                message = '🌍 Nice try! Review the story and try again!';
+            }
+            
+            quizContent.innerHTML = `
+                <h3 style="color: #4CAF50;">🎉 Quiz Complete!</h3>
+                <p>${message}</p>
+                <div class="quiz-final-stats" style="background: rgba(255, 140, 0, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p>Final Score: ${quizScore}/${quizQuestions.length} (${accuracy}%)</p>
+                    <p>Performance tracked for improvement analysis!</p>
+                </div>
+                <button class="restart-btn" onclick="startQuiz()">🔄 Try Again</button>
+                <button class="tab-btn" onclick="switchTab('sorter')" style="margin-left: 15px;">🎮 Play Game</button>
+            `;
+            
+            quizActive = false;
+        }
+
+        // Initialize the game
+        let solarSorter;
+        document.addEventListener('DOMContentLoaded', function() {
+            solarSorter = new SolarSorter();
+        });
+    </script>
+</body>
+</html>

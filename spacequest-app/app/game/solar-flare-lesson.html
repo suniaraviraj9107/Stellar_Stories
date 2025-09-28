@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Solar Flare Academy</title>
+    <link rel="stylesheet" href="css/learning.css">
+    <link rel="stylesheet" href="css/space-game.css">
+    <link rel="stylesheet" href="css/space-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Language Selection Modal Styling */
+        .language-modal {
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .language-selection p {
+            color: #b0bec5;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .language-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .language-option {
+            background: linear-gradient(145deg, #002855, #004080);
+            border: 2px solid #0066cc;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        
+        .language-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.4);
+        }
+        
+        .language-option.english:hover {
+            background: linear-gradient(145deg, #003366, #0055aa);
+            border-color: #0088ff;
+        }
+        
+        .language-option.hindi:hover {
+            background: linear-gradient(145deg, #652900, #b05000);
+            border-color: #ff7700;
+        }
+        
+        .language-flag {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .language-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .hindi .language-name {
+            font-size: 20px;
+        }
+        
+        .solar-flare-hero {
+            background: linear-gradient(135deg, #FF4500 0%, #FFD700 50%, #FF6B35 100%);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: -20px -20px 30px -20px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .solar-flare-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23fff" opacity="0.3"><animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite"/></circle><circle cx="20" cy="20" r="1.5" fill="%23fff" opacity="0.4"><animate attributeName="r" values="1.5;3;1.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="1" fill="%23fff" opacity="0.5"><animate attributeName="r" values="1;2;1" dur="2.5s" repeatCount="indefinite"/></circle></svg>');
+            animation: solarParticles 10s linear infinite;
+        }
+        
+        @keyframes solarParticles {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(360deg); }
+        }
+        
+        .solar-title {
+            font-size: 24px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            animation: solarPulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes solarPulse {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 40px rgba(255,255,255,0.8); }
+        }
+        
+        .lesson-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .lesson-card {
+            background: linear-gradient(145deg, rgba(30, 30, 60, 0.9), rgba(15, 15, 35, 0.8));
+            border: 2px solid rgba(255, 152, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: #FF9800;
+            box-shadow: 0 15px 40px rgba(255, 152, 0, 0.4);
+        }
+        
+        .lesson-card.featured {
+            border-color: #E91E63;
+            background: linear-gradient(145deg, rgba(233, 30, 99, 0.2), rgba(233, 30, 99, 0.1));
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            font-size: 36px;
+            margin-right: 15px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .interactive-quiz {
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .interactive-quiz:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.5);
+        }
+        
+        .danger-level {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 8px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .danger-low { background: #4CAF50; color: white; }
+        .danger-medium { background: #FF9800; color: white; }
+        .danger-high { background: #F44336; color: white; animation: dangerPulse 1s ease-in-out infinite; }
+        
+        @keyframes dangerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="learning-container">
+        <header class="mission-header">
+            <div class="header-left">
+                <a href="game-hub.html" class="back-btn">← Back to Mission Hub</a>
+            </div>
+            <div class="header-right">
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="spacePoints">0</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="solar-flare-hero">
+            <h1 class="solar-title">☀️ Solar Flare Academy ☀️</h1>
+            <p style="color: white; font-size: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
+                Master the power of our star and protect Earth from cosmic storms!
+            </p>
+        </div>
+
+        <main class="mission-main">
+            <div class="lesson-cards">
+                <!-- Lesson 1: What are Solar Flares? -->
+                <div class="lesson-card featured">
+                    <div class="card-header">
+                        <div class="card-icon">🌞</div>
+                        <div>
+                            <h3 style="color: #FFD700;">What are Solar Flares?</h3>
+                            <span class="danger-level danger-high">🔥 HIGH ENERGY</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 10px; line-height: 1.6; color: #ccc; margin-bottom: 15px;">
+                        Solar flares are massive explosions of energy from the Sun's surface! They release more energy 
+                        than billions of atomic bombs and can travel at incredible speeds through space.
+                    </p>
+                    
+                    <div class="ebook-section" style="margin: 15px 0;">
+                        <button class="chapter-ebook-btn featured" onclick="openEbook('solar-flares')">
+                            <span class="ebook-icon">📖</span>
+                            <span>Read Interactive Solar Flare Story</span>
+                            <span class="featured-badge">🔥 Featured Story!</span>
+                        </button>
+                    </div>
+                    
+                    <button class="interactive-quiz" onclick="startQuiz('solar-basics')">
+                        🧠 Take Solar Flare Quiz
+                    </button>
+                </div>
+
+                <!-- Lesson 2: Earth's Protection -->
+                <div class="lesson-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛡️</div>
+                        <div>
+                            <h3 style="color: #2196F3;">Earth's Magnetic Shield</h3>
+                            <span class="danger-level danger-medium">⚡ PROTECTIVE</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 10px; line-height: 1.6; color: #ccc; margin-bottom: 15px;">
+                        Our planet has an invisible magnetic field that acts like a superhero shield, protecting us from 
+                        dangerous solar radiation and cosmic particles!
+                    </p>
+                    <button class="interactive-quiz" onclick="startQuiz('magnetic-field')">
+                        🌍 Learn About Earth's Shield
+                    </button>
+                </div>
+
+                <!-- Lesson 3: Space Weather -->
+                <div class="lesson-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌩️</div>
+                        <div>
+                            <h3 style="color: #9C27B0;">Space Weather Effects</h3>
+                            <span class="danger-level danger-medium">⚠️ IMPACT ZONE</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 10px; line-height: 1.6; color: #ccc; margin-bottom: 15px;">
+                        Solar flares can disrupt satellites, GPS systems, and even create beautiful auroras! 
+                        Learn how space weather affects our technology and daily life.
+                    </p>
+                    <button class="interactive-quiz" onclick="startQuiz('space-weather')">
+                        📡 Explore Space Weather
+                    </button>
+                </div>
+
+                <!-- Lesson 4: Solar Flare Game Challenge -->
+                <div class="lesson-card featured" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <div class="card-icon">🎮</div>
+                        <div>
+                            <h3 style="color: #E91E63;">Solar Flare Survival Challenge</h3>
+                            <span class="danger-level danger-high">🚨 EXTREME</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 10px; line-height: 1.6; color: #ccc; margin-bottom: 15px;">
+                        Test your skills in our intense solar flare survival game! Use Earth's movement to dodge 
+                        rapid-fire solar flares. Can you survive the cosmic storm and protect our planet?
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                        <button class="interactive-quiz" style="background: linear-gradient(145deg, #FF5722, #D84315);" onclick="startSolarFlareGame()">
+                            🔥 Play Solar Flare Game
+                        </button>
+                        <button class="interactive-quiz" style="background: linear-gradient(145deg, #2196F3, #1976D2);" onclick="openEbook('solar-flares')">
+                            📚 Read Game Story Guide
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Facts Section -->
+            <div class="lesson-card" style="margin-top: 30px;">
+                <h3 style="color: #FFD700; margin-bottom: 20px;">⚡ Quick Solar Flare Facts</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="text-align: center; padding: 15px; background: rgba(255, 152, 0, 0.1); border-radius: 10px;">
+                        <div style="font-size: 24px;">⏱️</div>
+                        <p style="font-size: 8px; color: #FFD700;">Solar flares can last from minutes to hours</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: rgba(255, 152, 0, 0.1); border-radius: 10px;">
+                        <div style="font-size: 24px;">🚀</div>
+                        <p style="font-size: 8px; color: #FFD700;">They travel at 1-5 million mph through space</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: rgba(255, 152, 0, 0.1); border-radius: 10px;">
+                        <div style="font-size: 24px;">🌡️</div>
+                        <p style="font-size: 8px; color: #FFD700;">Sun's surface reaches 27 million°F during flares</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: rgba(255, 152, 0, 0.1); border-radius: 10px;">
+                        <div style="font-size: 24px;">🎨</div>
+                        <p style="font-size: 8px; color: #FFD700;">Strong flares can create auroras on Earth</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Language Selection Modal -->
+    <div id="languageSelectModal" class="modal hidden">
+        <div class="modal-content language-modal">
+            <div class="modal-header">
+                <h3>📚 Choose E-Book Language</h3>
+                <span class="close" onclick="document.getElementById('languageSelectModal').classList.add('hidden')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="language-selection">
+                    <p>Please select your preferred language for the e-book:</p>
+                    <div class="language-options">
+                        <button class="language-option english" onclick="openEbookInLanguage('english')">
+                            <span class="language-flag">🇬🇧</span>
+                            <span class="language-name">English</span>
+                        </button>
+                        <button class="language-option hindi" onclick="openEbookInLanguage('hindi')">
+                            <span class="language-flag">🇮🇳</span>
+                            <span class="language-name">हिंदी (Hindi)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- E-book Modal (from original file) -->
+    <div id="ebookModal" class="modal hidden">
+        <div class="modal-content ebook-modal">
+            <div class="modal-header">
+                <h3 id="ebookTitle">📖 Solar Flare Story Collection</h3>
+                <span class="close" onclick="closeEbook()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="ebook-selection">
+                    <div class="ebook-grid">
+                        <div class="ebook-item featured" onclick="openExternalEbook('solar-flares')">
+                            <div class="ebook-cover solar-flares-cover">
+                                <span class="ebook-icon">☀️</span>
+                                <h4>Solar Flares Interactive Story</h4>
+                                <p>Experience the power of solar storms through interactive storytelling</p>
+                                <span class="featured-badge">🔥 Featured Story!</span>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📖 New Release</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ebook-item" onclick="openExternalEbook('space-weather')">
+                            <div class="ebook-cover">
+                                <span class="ebook-icon">🌩️</span>
+                                <h4>Space Weather Guide</h4>
+                                <p>Learn how solar activity affects Earth and technology</p>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📚 Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/space-learning.js"></script>
+    <script src="js/solar-flare-game.js"></script>
+    
+    <script>
+        // E-book functionality - English links
+        const ebookLinks = {
+            'solar-flares': 'https://g.co/gemini/share/b38cde13d35a',
+            'space-weather': 'https://g.co/gemini/share/b38cde13d35a'
+        };
+        
+        // Hindi e-book links
+        const hindiEbookLinks = {
+            'solar-flares': 'https://g.co/gemini/share/0a9c62de0354',
+            'space-weather': 'https://g.co/gemini/share/0a9c62de0354'
+        };
+        
+        function openEbook(type) {
+            document.getElementById('ebookModal').classList.remove('hidden');
+        }
+        
+        function closeEbook() {
+            document.getElementById('ebookModal').classList.add('hidden');
+        }
+        
+        // Open language selection modal before opening the e-book
+        function openExternalEbook(type) {
+            // Store the current e-book type
+            window.currentEbookType = type;
+            
+            // Show the language selection modal
+            document.getElementById('languageSelectModal').classList.remove('hidden');
+        }
+        
+        // Open e-book in selected language
+        function openEbookInLanguage(language) {
+            const type = window.currentEbookType;
+            
+            // Get the appropriate URL based on language
+            let url;
+            if (language === 'hindi') {
+                url = hindiEbookLinks[type] || ebookLinks[type];  // Fallback to English if Hindi not available
+            } else {
+                url = ebookLinks[type];  // Default English e-books
+            }
+            
+            if (url) {
+                // Close the language selection modal
+                document.getElementById('languageSelectModal').classList.add('hidden');
+                
+                // Open in new tab
+                window.open(url, '_blank', 'noopener,noreferrer');
+                
+                // Show success message with language info
+                const langPrefix = language === 'hindi' ? 'Hindi' : 'English';
+                showSuccess(`📖 ${langPrefix} E-Book opened! +15 Space Points`);
+                updatePoints(15);
+            }
+        }
+        
+        function startQuiz(quizType) {
+            localStorage.setItem('quiz-type', quizType);
+            window.location.href = 'space-quiz.html?category=' + quizType;
+        }
+        
+        function startSolarFlareGame() {
+            window.location.href = 'learning-space.html#solarFlareGame';
+        }
+        
+        function showSuccess(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed; top: 20px; right: 20px; z-index: 1000;
+                background: linear-gradient(145deg, #4CAF50, #45a049);
+                color: white; padding: 15px 25px; border-radius: 25px;
+                font-family: 'Press Start 2P', cursive; font-size: 10px;
+                box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+                animation: slideIn 0.5s ease-out;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.5s ease-in forwards';
+                setTimeout(() => document.body.removeChild(toast), 500);
+            }, 3000);
+        }
+        
+        function updatePoints(points) {
+            const currentPoints = parseInt(localStorage.getItem('spacePoints') || '0');
+            const newPoints = currentPoints + points;
+            localStorage.setItem('spacePoints', newPoints);
+            
+            const pointsDisplay = document.getElementById('spacePoints');
+            if (pointsDisplay) {
+                pointsDisplay.textContent = newPoints;
+            }
+        }
+        
+        // Load saved points
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedPoints = parseInt(localStorage.getItem('spacePoints') || '0');
+            const pointsDisplay = document.getElementById('spacePoints');
+            if (pointsDisplay) {
+                pointsDisplay.textContent = savedPoints;
+            }
+        });
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

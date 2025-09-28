@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Space Journey Academy</title>
+    <link rel="stylesheet" href="css/space-journey.css">
+    <link rel="stylesheet" href="css/space-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="journey-container">
+        <header class="journey-header">
+            <div class="header-left">
+                <a href="game-hub.html" class="back-btn">← Back to Dashboard</a>
+                <div class="academy-info">
+                    <h1>🚀 Solar Flare Academy</h1>
+                    <p>Master the cosmos through interactive learning!</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span class="stat-icon">📚</span>
+                        <span class="stat-value" id="completedLessons">0</span>
+                        <span class="stat-label">Lessons</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="totalPoints">0</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value" id="currentLevel">1</span>
+                        <span class="stat-label">Level</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="journey-main">
+            <!-- Learning Path Section -->
+            <section class="learning-path">
+                <div class="path-header">
+                    <h2>🌌 Your Space Learning Journey</h2>
+                    <p>Explore the universe through interactive lessons and challenges</p>
+                    <button class="shuffle-btn" onclick="spaceJourney.shuffleContent()">
+                        🎲 Shuffle Content
+                    </button>
+                </div>
+                
+                <div class="lessons-grid" id="lessonsGrid">
+                    <!-- Lessons will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Video Learning Section -->
+            <section class="video-section">
+                <div class="video-header">
+                    <h2>🎬 Featured Space Documentary</h2>
+                    <p>Watch exclusive content about solar flares and space phenomena</p>
+                </div>
+                
+                <div class="video-container">
+                    <div class="video-player" id="videoPlayer">
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="placeholder-content">
+                                <div class="video-icon">🎥</div>
+                                <h3>Solar Flare Challenge</h3>
+                                <p>Discover the power and mystery of solar flares</p>
+                                <div class="video-info">
+                                    <span class="duration">⏱️ 15 minutes</span>
+                                    <span class="quality">🎬 HD Quality</span>
+                                    <span class="format">📺 16:9 Landscape</span>
+                                </div>
+                                <button class="play-btn" id="playVideoBtn">
+                                    <span class="play-icon">▶️</span>
+                                    Play Video
+                                </button>
+                            </div>
+                            
+                            <!-- Animated background elements -->
+                            <div class="video-particles">
+                                <div class="particle solar-particle">☀️</div>
+                                <div class="particle flare-particle">🔥</div>
+                                <div class="particle star-particle">⭐</div>
+                                <div class="particle planet-particle">🪐</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Actual video element (hidden initially) -->
+                        <video id="actualVideo" controls style="display: none; width: 100%; height: 100%; border-radius: 15px;">
+                            <source src="assets/videos/solar-flare-challenge.mp4" type="video/mp4">
+                            <!-- 
+                                ADD YOUR VIDEO PATH HERE:
+                                Replace "assets/videos/solar-flare-challenge.mp4" with your actual video file path
+                                Supported formats: MP4, WebM, OGV
+                                Recommended: 16:9 aspect ratio (e.g., 1920x1080, 1280x720)
+                            -->
+                            <p>Your browser doesn't support HTML5 video. Here's a <a href="assets/videos/solar-flare-challenge.mp4">link to the video</a> instead.</p>
+                        </video>
+                    </div>
+                    
+                    <div class="video-description">
+                        <h4>🌞 About Solar Flares</h4>
+                        <p>Solar flares are intense bursts of electromagnetic energy from the Sun's surface. Learn how they affect Earth's technology, weather patterns, and space exploration missions in this comprehensive documentary.</p>
+                        <div class="video-tags">
+                            <span class="tag">🔬 Science</span>
+                            <span class="tag">🌞 Solar Physics</span>
+                            <span class="tag">🛰️ Space Weather</span>
+                            <span class="tag">🌍 Earth Impact</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Challenge Section -->
+            <section class="challenge-section">
+                <div class="challenge-header">
+                    <h2>🧠 Knowledge Challenges</h2>
+                    <p>Test what you've learned with interactive quizzes</p>
+                </div>
+                
+                <div class="quiz-grid" id="quizGrid">
+                    <!-- Quiz challenges will be loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Progress Modal -->
+        <div class="progress-modal" id="progressModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎉 Progress Update!</h3>
+                    <button class="close-modal" onclick="spaceJourney.closeModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Progress content will be inserted here -->
+                </div>
+            </div>
+            <div class="modal-overlay" onclick="spaceJourney.closeModal()"></div>
+        </div>
+    </div>
+
+    <script src="js/space-journey.js"></script>
+</body>
+</html>

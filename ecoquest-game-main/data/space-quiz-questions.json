@@ -1,0 +1,110 @@
+{
+  "spaceQuizQuestions": [
+    {
+      "category": "solar-system",
+      "questions": [
+        {
+          "id": "ss001",
+          "question": "Which planet is known as the Red Planet?",
+          "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+          "correctAnswer": 1,
+          "explanation": "Mars is called the Red Planet because of iron oxide (rust) on its surface, giving it a reddish appearance.",
+          "difficulty": "easy",
+          "points": 10
+        },
+        {
+          "id": "ss002", 
+          "question": "How many planets are in our solar system?",
+          "options": ["7", "8", "9", "10"],
+          "correctAnswer": 1,
+          "explanation": "There are 8 planets in our solar system: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+          "difficulty": "easy",
+          "points": 10
+        },
+        {
+          "id": "ss003",
+          "question": "Which planet has the most moons?",
+          "options": ["Jupiter", "Saturn", "Earth", "Mars"],
+          "correctAnswer": 1,
+          "explanation": "Saturn has the most moons with over 80 confirmed natural satellites, including its famous moon Titan.",
+          "difficulty": "medium",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "category": "space-exploration",
+      "questions": [
+        {
+          "id": "se001",
+          "question": "Who was the first person to walk on the Moon?",
+          "options": ["Buzz Aldrin", "Neil Armstrong", "John Glenn", "Alan Shepard"],
+          "correctAnswer": 1,
+          "explanation": "Neil Armstrong was the first human to walk on the Moon during the Apollo 11 mission on July 20, 1969.",
+          "difficulty": "easy",
+          "points": 10
+        },
+        {
+          "id": "se002",
+          "question": "What does NASA stand for?",
+          "options": ["National Aeronautics and Space Administration", "National Aerospace and Science Agency", "North American Space Alliance", "National Aviation and Satellite Association"],
+          "correctAnswer": 0,
+          "explanation": "NASA stands for National Aeronautics and Space Administration, established in 1958.",
+          "difficulty": "medium",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "category": "solar-flares",
+      "questions": [
+        {
+          "id": "sf001",
+          "question": "What are solar flares?",
+          "options": ["Cool spots on the Sun", "Sudden bursts of energy from the Sun", "Planets orbiting the Sun", "Comets near the Sun"],
+          "correctAnswer": 1,
+          "explanation": "Solar flares are sudden releases of electromagnetic energy from the Sun's surface, often causing space weather effects.",
+          "difficulty": "medium",
+          "points": 15
+        },
+        {
+          "id": "sf002",
+          "question": "What protects Earth from harmful solar radiation?",
+          "options": ["The atmosphere", "The magnetic field", "The ozone layer", "All of the above"],
+          "correctAnswer": 3,
+          "explanation": "Earth is protected by its magnetic field, atmosphere, and ozone layer, which work together to shield us from harmful solar radiation.",
+          "difficulty": "hard",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "category": "space-physics",
+      "questions": [
+        {
+          "id": "sp001",
+          "question": "What is the speed of light in space?",
+          "options": ["186,000 miles per second", "300,000 kilometers per second", "Both A and B", "Neither A nor B"],
+          "correctAnswer": 2,
+          "explanation": "The speed of light is approximately 186,000 miles per second or 300,000 kilometers per second.",
+          "difficulty": "hard",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "category": "astrobiology",
+      "questions": [
+        {
+          "id": "ab001",
+          "question": "What do scientists look for when searching for life on other planets?",
+          "options": ["Water", "Oxygen", "Organic compounds", "All of the above"],
+          "correctAnswer": 3,
+          "explanation": "Scientists look for water, oxygen, and organic compounds as indicators of potential life on other planets.",
+          "difficulty": "medium",
+          "points": 15
+        }
+      ]
+    }
+  ]
+}

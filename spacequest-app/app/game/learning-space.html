@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Learn About Our Universe!</title>
+    <link rel="stylesheet" href="css/learning.css">
+    <link rel="stylesheet" href="css/space-game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Language Selection Modal Styling */
+        .language-modal {
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .language-selection p {
+            color: #b0bec5;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .language-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .language-option {
+            background: linear-gradient(145deg, #002855, #004080);
+            border: 2px solid #0066cc;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        
+        .language-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.4);
+        }
+        
+        .language-option.english:hover {
+            background: linear-gradient(145deg, #003366, #0055aa);
+            border-color: #0088ff;
+        }
+        
+        .language-option.hindi:hover {
+            background: linear-gradient(145deg, #652900, #b05000);
+            border-color: #ff7700;
+        }
+        
+        .language-flag {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .language-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .hindi .language-name {
+            font-size: 20px;
+        }
+        
+        /* Video Section Styling */
+        .video-section {
+            background: rgba(5, 15, 40, 0.9);
+            border-radius: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.3);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+        }
+
+        .video-container {
+            text-align: center;
+        }
+
+        .video-container h3 {
+            color: #4fc3f7;
+            margin-bottom: 8px;
+        }
+
+        .video-container p {
+            color: #b0bec5;
+            margin-bottom: 15px;
+        }
+
+        #solarFlareVideo {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 100, 50, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .video-completion {
+            margin-top: 15px;
+        }
+
+        .video-complete-btn {
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .video-complete-btn:enabled {
+            opacity: 1;
+            animation: pulseButton 2s infinite;
+        }
+
+        .video-complete-btn:hover:enabled {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.5);
+        }
+
+        .video-note {
+            font-size: 14px;
+            color: #78909c;
+            margin-top: 10px;
+        }
+
+        @keyframes pulseButton {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hidden Game Canvas Initially */
+        .game-canvas-container {
+            display: none;
+        }
+        
+        /* Play Game Button Styling */
+        .play-game-btn {
+            background: linear-gradient(45deg, #00bcd4, #2196f3);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 8px rgba(0, 188, 212, 0.3);
+            animation: pulseButton 2s infinite;
+        }
+        
+        .play-game-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 188, 212, 0.5);
+        }
+        
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="learning-container">
+        <header class="mission-header">
+            <div class="header-left">
+                <a href="game-hub.html" class="back-btn">← Back to Adventure Hub</a>
+                <div class="mission-info">
+                    <h1>🚀 Space Explorer Academy</h1>
+                    <p>Journey through the cosmos and learn about our amazing universe!</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="spacePoints">0</span>
+                        <span class="stat-label">Space Points</span>
+                    </div>
+                </div>
+                
+                <div class="ebook-access">
+                    <button class="ebook-btn" id="ebookBtn">
+                        <span class="ebook-icon">📚</span>
+                        <span class="ebook-label">E-Book Library</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="mission-main">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="spaceProgress"></div>
+                </div>
+                <span class="progress-text">Space Knowledge: <span id="progressPercent">0</span>%</span>
+            </div>
+
+            <nav class="mission-nav">
+                <button class="nav-btn active" data-section="lesson">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-label">Space Learning</span>
+                </button>
+                <button class="nav-btn" data-section="animation">
+                    <span class="nav-icon">🎬</span>
+                    <span class="nav-label">Animation Video</span>
+                </button>
+                <button class="nav-btn" data-section="game">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-label">Solar Flare Game</span>
+                </button>
+                <button class="nav-btn" data-section="tasks">
+                    <span class="nav-icon">🔭</span>
+                    <span class="nav-label">Student Tasks</span>
+                </button>
+            </nav>
+
+            <div class="mission-content">
+                <!-- Lesson Section -->
+                <section id="lessonSection" class="content-section active">
+                    <div class="story-quest">
+                        <div class="quest-header">
+                            <h2>🌌 The Space Explorer's Guide</h2>
+                            <div class="quest-progress">
+                                <span>Chapter <span id="currentPage">1</span> of <span id="totalPages">4</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="story-book">
+                            <!-- Chapter 1: Our Solar System -->
+                            <div class="story-page active" data-page="1">
+                                <div class="page-header">
+                                    <button class="chapter-ebook-btn" onclick="openEbook('solar-system')">
+                                        <span class="ebook-icon">📚</span>
+                                        <span>Read E-Book: Solar System Guide</span>
+                                    </button>
+                                </div>
+                                <div class="page-content">
+                                    <div class="page-illustration">
+                                        <div class="space-animation">🌞</div>
+                                        <div class="illustration-text">Our Amazing Solar System</div>
+                                    </div>
+                                    <div class="page-text">
+                                        <h3>Welcome to Space!</h3>
+                                        <p>Space is everywhere around us! Our Earth is just one planet in a huge solar system with the Sun at its center.</p>
+                                        
+                                        <div class="space-facts">
+                                            <h4>🌟 Cool Space Facts:</h4>
+                                            <ul>
+                                                <li>🌞 The Sun is a giant ball of hot gas that gives us light and heat</li>
+                                                <li>🌍 Earth is the only planet we know that has life</li>
+                                                <li>🌙 The Moon goes around Earth and controls our ocean tides</li>
+                                                <li>🚀 It takes about 8 minutes for sunlight to reach Earth</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div class="interactive-element">
+                                            <h4>🎯 Quick Question:</h4>
+                                            <p>What gives Earth light and heat?</p>
+                                            <div class="answer-buttons">
+                                                <button class="answer-btn" data-answer="wrong">The Moon</button>
+                                                <button class="answer-btn" data-answer="correct">The Sun</button>
+                                                <button class="answer-btn" data-answer="wrong">Stars</button>
+                                            </div>
+                                            <div class="feedback" id="feedback1" style="display: none;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chapter 2: The Sun -->
+                            <div class="story-page" data-page="2">
+                                <div class="page-header">
+                                    <button class="chapter-ebook-btn featured" onclick="openEbook('solar-flares')">
+                                        <span class="ebook-icon">📚</span>
+                                        <span>Read E-Book: Solar Flares Story</span>
+                                        <span class="featured-badge">🔥 Featured!</span>
+                                    </button>
+                                </div>
+                                <div class="page-content">
+                                    <div class="page-illustration">
+                                        <div class="space-animation">☀️</div>
+                                        <div class="illustration-text">Our Powerful Sun</div>
+                                    </div>
+                                    <div class="page-text">
+                                        <h3>The Sun: Our Life-Giving Star</h3>
+                                        <p>The Sun is not just a bright light in the sky - it's a massive star that makes life on Earth possible!</p>
+                                        
+                                        <div class="sun-facts">
+                                            <div class="fact-card">
+                                                <span class="fact-icon">🔥</span>
+                                                <h4>Super Hot!</h4>
+                                                <p>The Sun's surface is 5,500°C - that's 100 times hotter than boiling water!</p>
+                                            </div>
+                                            <div class="fact-card">
+                                                <span class="fact-icon">⚡</span>
+                                                <h4>Solar Flares</h4>
+                                                <p>Sometimes the Sun shoots out bursts of energy called solar flares - like cosmic fireworks!</p>
+                                            </div>
+                                            <div class="fact-card">
+                                                <span class="fact-icon">🌍</span>
+                                                <h4>Earth's Protector</h4>
+                                                <p>Earth has a magnetic field that protects us from harmful solar radiation - like an invisible shield!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chapter 3: Space Exploration -->
+                            <div class="story-page" data-page="3">
+                                <div class="page-header">
+                                    <button class="chapter-ebook-btn" onclick="openEbook('space-exploration')">
+                                        <span class="ebook-icon">📚</span>
+                                        <span>Read E-Book: Space Exploration History</span>
+                                    </button>
+                                </div>
+                                <div class="page-content">
+                                    <div class="page-illustration">
+                                        <div class="space-animation">🚀</div>
+                                        <div class="illustration-text">Exploring the Cosmos</div>
+                                    </div>
+                                    <div class="page-text">
+                                        <h3>Human Space Adventures</h3>
+                                        <p>Humans have always dreamed of exploring space. Here are some amazing achievements:</p>
+                                        
+                                        <div class="timeline">
+                                            <div class="timeline-item">
+                                                <span class="timeline-date">1969</span>
+                                                <div class="timeline-content">
+                                                    <h4>🌙 Moon Landing</h4>
+                                                    <p>Neil Armstrong became the first person to walk on the Moon!</p>
+                                                </div>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-date">1998</span>
+                                                <div class="timeline-content">
+                                                    <h4>🛰️ Space Station</h4>
+                                                    <p>The International Space Station started being built in space!</p>
+                                                </div>
+                                            </div>
+                                            <div class="timeline-item">
+                                                <span class="timeline-date">2021</span>
+                                                <div class="timeline-content">
+                                                    <h4>🔴 Mars Rover</h4>
+                                                    <p>NASA's Perseverance rover landed on Mars to search for life!</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chapter 4: Future Space -->
+                            <div class="story-page" data-page="4">
+                                <div class="page-header">
+                                    <button class="chapter-ebook-btn" onclick="openEbook('future-space')">
+                                        <span class="ebook-icon">📖</span>
+                                        <span>Read E-Book: Future of Space Travel</span>
+                                    </button>
+                                </div>
+                                <div class="page-content">
+                                    <div class="page-illustration">
+                                        <div class="space-animation">🌌</div>
+                                        <div class="illustration-text">The Future of Space</div>
+                                    </div>
+                                    <div class="page-text">
+                                        <h3>Your Space Future</h3>
+                                        <p>You could be the next space explorer! Here's what the future might hold:</p>
+                                        
+                                        <div class="future-grid">
+                                            <div class="future-card">
+                                                <span class="future-icon">🚀</span>
+                                                <h4>Space Tourism</h4>
+                                                <p>Regular people will be able to visit space for vacation!</p>
+                                            </div>
+                                            <div class="future-card">
+                                                <span class="future-icon">🏠</span>
+                                                <h4>Mars Colonies</h4>
+                                                <p>Humans might build cities on Mars where people can live!</p>
+                                            </div>
+                                            <div class="future-card">
+                                                <span class="future-icon">🔭</span>
+                                                <h4>New Discoveries</h4>
+                                                <p>We might find life on other planets in the universe!</p>
+                                            </div>
+                                            <div class="future-card">
+                                                <span class="future-icon">⚡</span>
+                                                <h4>Space Energy</h4>
+                                                <p>We could collect solar energy in space to power Earth!</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="career-info">
+                                            <h4>🎓 Space Careers You Could Have:</h4>
+                                            <ul>
+                                                <li>👨‍🚀 Astronaut - Travel to space!</li>
+                                                <li>🔬 Space Scientist - Study planets and stars</li>
+                                                <li>🛰️ Satellite Engineer - Build space technology</li>
+                                                <li>🎮 Space Mission Controller - Guide spacecraft from Earth</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="story-controls">
+                            <button id="prevPage" class="page-btn" disabled>← Previous</button>
+                            <button id="nextPage" class="page-btn">Next Chapter →</button>
+                            <button id="startGame" class="quiz-btn" style="display: none;">🎮 Play Solar Flare Game!</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Animation Video Section -->
+                <section id="animationSection" class="content-section">
+                    <div class="video-arena">
+                        <div class="video-header">
+                            <h2>� Solar Flare Animation</h2>
+                            <p>Learn about solar flares through this educational video before starting the game challenge!</p>
+                        </div>
+
+                        <!-- Educational Video Section -->
+                        <div class="video-section" id="solarFlareVideoSection">
+                            <div class="video-container">
+                                <h3>🌞 Solar Flare Educational Video</h3>
+                                <p>Watch this complete video to better understand solar flares and their effects on Earth</p>
+                                <video id="solarFlareVideo" controls>
+                                    <source src="video/solar flare.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="video-completion">
+                                    <button id="videoCompleteBtn" class="video-complete-btn" disabled>🚀 I've Completed the Video!</button>
+                                    <p class="video-note">Watch the entire video to unlock the Solar Flare Game</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Game Challenge Section -->
+                <section id="gameSection" class="content-section">
+                    <div class="game-arena">
+                        <div class="game-header">
+                            <h2>� Solar Flare Survivor Challenge</h2>
+                            <p>Earth is being hit by solar flares! Use arrow keys to move Earth safely through space!</p>
+                            <div class="game-instructions">
+                                <div class="instruction-item">
+                                    <kbd>←→↑↓</kbd>
+                                    <span>Move Earth</span>
+                                </div>
+                                <div class="instruction-item">
+                                    <span class="goal">🎯 Goal: Survive as long as possible and dodge the solar flares!</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-controls">
+                            <button id="playGameBtn" class="play-game-btn">🎮 Play Solar Flare Game</button>
+                        </div>
+
+                        <div class="game-canvas-container" style="display:none;">
+                            <canvas id="spaceGameCanvas" width="600" height="800"></canvas>
+                            
+                            <div id="gameOverModal" class="game-over hidden">
+                                <div class="modal-content">
+                                    <h2>🛰️ Mission Complete!</h2>
+                                    <div class="game-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Final Score:</span>
+                                            <span id="finalScore" class="stat-value">0</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Survival Time:</span>
+                                            <span id="finalTime" class="stat-value">0s</span>
+                                        </div>
+                                        <button id="playAgainBtn" class="play-again-btn">🔄 Play Again</button>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Space Points Earned:</span>
+                                            <span id="earnedPoints" class="stat-value">+0</span>
+                                        </div>
+                                    </div>
+                                    <div class="achievement">
+                                        <h3>🏆 Achievement Unlocked!</h3>
+                                        <p id="achievementText">Solar System Navigator</p>
+                                    </div>
+                                    <div class="modal-actions">
+                                        <button onclick="restartGame()" class="restart-btn">🚀 Play Again</button>
+                                        <button onclick="closeGameModal()" class="continue-btn">📚 Continue Learning</button>
+                                        <button onclick="showMoonMission()" class="moon-mission-btn">🌙 Moon Phase Mission</button>
+                                        <button onclick="returnToHub()" class="hub-btn">🏠 Return to Hub</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Tasks Section -->
+                <section id="tasksSection" class="content-section">
+                    <div class="real-missions">
+                        <div class="missions-header">
+                            <h2>🔭 Student Space Missions</h2>
+                            <p>Complete these hands-on space activities to demonstrate your knowledge and earn rewards!</p>
+                        </div>
+                        
+                        <div class="mission-cards">
+                            <div class="mission-card active">
+                                <div class="card-header">
+                                    <span class="mission-icon">🌙</span>
+                                    <h3>Moon Phase Observer</h3>
+                                    <span class="mission-points">+75 points</span>
+                                </div>
+                                
+                                <div class="card-content">
+                                    <p><strong>Mission:</strong> Observe and document the Moon's phases over one week</p>
+                                    
+                                    <div class="mission-steps">
+                                        <h4>📋 Step-by-Step Guide:</h4>
+                                        <ol>
+                                            <li>🌃 Look at the Moon each night for 7 days at the same time</li>
+                                            <li>✏️ Draw the shape of the Moon you see each night</li>
+                                            <li>📸 Take photos if possible (ask an adult for help)</li>
+                                            <li>📅 Note the date and time of each observation</li>
+                                            <li>📤 Submit your Moon journal below</li>
+                                        </ol>
+                                    </div>
+                                    
+                                    <div class="mission-tips">
+                                        <h4>💡 Space Explorer Tips:</h4>
+                                        <ul>
+                                            <li>The Moon looks different each night because of its orbit around Earth</li>
+                                            <li>A complete lunar cycle takes about 29.5 days</li>
+                                            <li>The best viewing time is just after sunset or before sunrise</li>
+                                            <li>Use binoculars if you have them to see more details!</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="proof-section">
+                                    <h4>📸 Submit Your Space Journal:</h4>
+                                    <div class="upload-zone">
+                                        <input type="file" id="spaceTaskProof" accept="image/*" capture="camera" multiple>
+                                        <label for="spaceTaskProof" class="upload-label">
+                                            <span class="upload-icon">🔭</span>
+                                            <span class="upload-text">Upload Moon observations</span>
+                                            <span class="upload-hint">(Photos of drawings or real Moon photos)</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div id="spacePreviewArea" class="preview-area">
+                                        <div class="preview-placeholder">
+                                            <span>Your space observations will appear here</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="submission-notes">
+                                        <textarea id="spaceMissionNotes" placeholder="Share your space observations... What did you notice about how the Moon changed? What was most interesting?"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="mission-rewards">
+                                    <h4>🏆 Mission Rewards:</h4>
+                                    <div class="rewards-grid">
+                                        <div class="reward-item">
+                                            <span class="reward-icon">⭐</span>
+                                            <span class="reward-text">75 Space Points</span>
+                                        </div>
+                                        <div class="reward-item">
+                                            <span class="reward-icon">🌙</span>
+                                            <span class="reward-text">Moon Observer Badge</span>
+                                        </div>
+                                        <div class="reward-item">
+                                            <span class="reward-icon">🔭</span>
+                                            <span class="reward-text">Junior Astronomer Certificate</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button id="submitSpaceMission" class="submit-btn">🚀 Submit Mission</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="mission-footer">
+            <div class="footer-stats">
+                <div class="stat">
+                    <span class="stat-icon">📚</span>
+                    <span class="stat-label">Space Knowledge:</span>
+                    <span class="stat-value" id="footerProgress">0%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Total Space Points:</span>
+                    <span class="stat-value" id="footerPoints">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-label">Space Rank:</span>
+                    <span class="stat-value" id="footerRank">Cadet</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- E-book Modal -->
+    <div id="ebookModal" class="modal hidden">
+        <div class="modal-content ebook-modal">
+            <div class="modal-header">
+                <h3 id="ebookTitle">📖 Space E-Book Library</h3>
+                <span class="close" onclick="closeEbook()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="ebook-selection">
+                    <div class="ebook-grid">
+                        <div class="ebook-item" onclick="openExternalEbook('solar-system')">
+                            <div class="ebook-cover solar-system-cover">
+                                <span class="ebook-icon">🌞</span>
+                                <h4>Solar System Explorer</h4>
+                                <p>Complete guide to our cosmic neighborhood</p>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📚 Available</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ebook-item featured" onclick="openExternalEbook('solar-flares')">
+                            <div class="ebook-cover solar-flares-cover">
+                                <span class="ebook-icon">☀️</span>
+                                <h4>Solar Flares Story</h4>
+                                <p>Interactive story about solar storms and space weather</p>
+                                <span class="featured-badge">🔥 Featured Story!</span>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📖 New Release</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ebook-item" onclick="openExternalEbook('space-exploration')">
+                            <div class="ebook-cover exploration-cover">
+                                <span class="ebook-icon">🚀</span>
+                                <h4>Space Exploration History</h4>
+                                <p>Journey through humanity's greatest space adventures</p>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📚 Available</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ebook-item" onclick="openExternalEbook('future-space')">
+                            <div class="ebook-cover future-cover">
+                                <span class="ebook-icon">🌌</span>
+                                <h4>Future of Space Travel</h4>
+                                <p>What awaits humanity among the stars</p>
+                            </div>
+                            <div class="ebook-info">
+                                <span class="ebook-status">📚 Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ebook-footer">
+                    <p class="ebook-note">📌 Click on any e-book to read the full interactive story!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Language Selection Modal -->
+    <div id="languageSelectModal" class="modal hidden">
+        <div class="modal-content language-modal">
+            <div class="modal-header">
+                <h3>📚 Choose E-Book Language</h3>
+                <span class="close" onclick="document.getElementById('languageSelectModal').classList.add('hidden')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="language-selection">
+                    <p>Please select your preferred language for the e-book:</p>
+                    <div class="language-options">
+                        <button class="language-option english" onclick="openEbookInLanguage('english')">
+                            <span class="language-flag">🇬🇧</span>
+                            <span class="language-name">English</span>
+                        </button>
+                        <button class="language-option hindi" onclick="openEbookInLanguage('hindi')">
+                            <span class="language-flag">🇮🇳</span>
+                            <span class="language-name">हिंदी (Hindi)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/space-learning.js"></script>
+    <script src="js/solar-flare-game.js"></script>
+    <script src="js/language.js"></script>
+    
+    <script>
+        // Play Game Button Handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const playGameBtn = document.getElementById('playGameBtn');
+            if (playGameBtn) {
+                playGameBtn.addEventListener('click', function() {
+                    // Show game canvas
+                    const gameCanvas = document.querySelector('.game-canvas-container');
+                    if (gameCanvas) {
+                        gameCanvas.style.display = 'block';
+                    }
+                    
+                    // Start/restart the game
+                    if (typeof startSolarFlareGame === 'function') {
+                        startSolarFlareGame();
+                    }
+                    
+                    // Scroll to game canvas
+                    if (gameCanvas) {
+                        gameCanvas.scrollIntoView({behavior: 'smooth'});
+                    }
+                    
+                    // Play animation effect
+                    playGameBtn.classList.add('clicked');
+                    setTimeout(() => {
+                        playGameBtn.classList.remove('clicked');
+                    }, 200);
+                });
+            }
+        });
+        
+        // Solar Flare Video Handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('solarFlareVideo');
+            const completeBtn = document.getElementById('videoCompleteBtn');
+            const gameCanvas = document.querySelector('.game-canvas-container');
+            const videoSection = document.getElementById('solarFlareVideoSection');
+            
+            // Function to check if video file exists
+            function checkVideoExists(videoPath, callback) {
+                const http = new XMLHttpRequest();
+                http.open('HEAD', videoPath, true);
+                http.onreadystatechange = function() {
+                    if (this.readyState === this.DONE) {
+                        callback(this.status !== 404);
+                    }
+                };
+                http.send();
+            }
+            
+            // Check if video file exists
+            checkVideoExists('video/solar flare.mp4', function(exists) {
+                if (!exists) {
+                    // Video file doesn't exist, show an error message
+                    if (videoSection) {
+                        videoSection.innerHTML = `
+                            <div class="video-container">
+                                <h3>⚠️ Video Not Available</h3>
+                                <p>The solar flare educational video could not be loaded. Please check the file path.</p>
+                                <p>Expected path: video/solar flare.mp4</p>
+                                <button class="video-complete-btn" onclick="navigateToGameSection(); this.parentNode.innerHTML = '<h3>🎮 Continue to Game</h3>';">
+                                    Continue to Game
+                                </button>
+                            </div>
+                        `;
+                    }
+                }
+            });
+            
+            // Check if video exists
+            if (video) {
+                // Enable button when video ends
+                video.addEventListener('ended', function() {
+                    completeBtn.disabled = false;
+                    // Save to local storage that video was watched
+                    localStorage.setItem('solarFlareVideoWatched', 'true');
+                });
+                
+                // Check if video was already watched
+                if (localStorage.getItem('solarFlareVideoWatched') === 'true') {
+                    completeBtn.disabled = false;
+                }
+                
+                // Handle completion button click
+                completeBtn.addEventListener('click', function() {
+                    // Navigate to game section
+                    navigateToGameSection();
+                    
+                    // Award points for watching video
+                    if (typeof awardSpacePoints === 'function') {
+                        awardSpacePoints(25, 'Completed Solar Flare Educational Video');
+                    }
+                    
+                    // Show completion message
+                    const message = document.createElement('div');
+                    message.className = 'success-message';
+                    message.innerHTML = `
+                        <div class="success-content">
+                            <span class="success-icon">🎬✅</span>
+                            <span class="success-text">Video Completed! +25 Space Points</span>
+                        </div>
+                    `;
+                    document.body.appendChild(message);
+                    setTimeout(() => {
+                        if (message.parentNode) {
+                            message.parentNode.removeChild(message);
+                        }
+                    }, 3000);
+                });
+            }
+            
+            // Function to navigate to game section
+            window.navigateToGameSection = function() {
+                // Update navigation buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-section') === 'game') {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show game section
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('gameSection').classList.add('active');
+                
+                // Show game canvas
+                gameCanvas.style.display = 'block';
+            }
+        });
+    </script>
+    
+    <script>
+        // E-book functionality - English links
+        const ebookLinks = {
+            'solar-system': 'https://g.co/gemini/share/b38cde13d35a',
+            'solar-flares': 'https://g.co/gemini/share/b38cde13d35a', // Featured story
+            'space-exploration': 'https://g.co/gemini/share/b38cde13d35a',
+            'future-space': 'https://g.co/gemini/share/b38cde13d35a'
+        };
+        
+        // Hindi e-book links
+        const hindiEbookLinks = {
+            'solar-system': 'https://g.co/gemini/share/0a9c62de0354',
+            'solar-flares': 'https://g.co/gemini/share/0a9c62de0354', // Featured Hindi story
+            'space-exploration': 'https://g.co/gemini/share/0a9c62de0354',
+            'future-space': 'https://g.co/gemini/share/0a9c62de0354'
+        };
+        
+        // Open E-book modal
+        function openEbook(chapter) {
+            const modal = document.getElementById('ebookModal');
+            const title = document.getElementById('ebookTitle');
+            
+            // Update title based on chapter
+            const titles = {
+                'solar-system': '📖 Solar System Explorer E-Book',
+                'solar-flares': '📖 Solar Flares Story - Featured!',
+                'space-exploration': '📖 Space Exploration History E-Book',
+                'future-space': '📖 Future of Space Travel E-Book'
+            };
+            
+            title.textContent = titles[chapter] || '📖 Space E-Book Library';
+            modal.classList.remove('hidden');
+            
+            // Highlight the selected e-book
+            document.querySelectorAll('.ebook-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // If opened from a specific chapter, highlight that e-book
+            if (chapter) {
+                const targetEbook = document.querySelector(`[onclick="openExternalEbook('${chapter}')"]`);
+                if (targetEbook) {
+                    targetEbook.classList.add('selected');
+                }
+            }
+        }
+        
+        // Close E-book modal
+        function closeEbook() {
+            document.getElementById('ebookModal').classList.add('hidden');
+        }
+        
+        // Open language selection modal before opening the e-book
+        function openExternalEbook(type) {
+            // Store the current e-book type
+            window.currentEbookType = type;
+            
+            // Show the language selection modal
+            document.getElementById('languageSelectModal').classList.remove('hidden');
+        }
+        
+        // Open e-book in selected language
+        function openEbookInLanguage(language) {
+            const type = window.currentEbookType;
+            
+            // Get the appropriate URL based on language
+            let url;
+            if (language === 'hindi') {
+                url = hindiEbookLinks[type] || ebookLinks[type];  // Fallback to English if Hindi not available
+            } else {
+                url = ebookLinks[type];  // Default English e-books
+            }
+            
+            if (url) {
+                // Add points for reading e-books
+                if (typeof awardSpacePoints === 'function') {
+                    const langPrefix = language === 'hindi' ? 'Hindi' : '';
+                    awardSpacePoints(10, `Read ${langPrefix} ${type.replace('-', ' ').toUpperCase()} E-Book`);
+                }
+                
+                // Close the language selection modal
+                document.getElementById('languageSelectModal').classList.add('hidden');
+                
+                // Open in new tab
+                window.open(url, '_blank', 'noopener,noreferrer');
+                
+                // Show success message
+                showEbookSuccess(type, language);
+            }
+        }
+        
+        // Show success message when e-book is opened
+        function showEbookSuccess(type, language = 'english') {
+            const message = document.createElement('div');
+            message.className = 'ebook-success-message';
+            
+            // Display language-specific message
+            const languageText = language === 'hindi' ? 'Hindi' : 'English';
+            
+            message.innerHTML = `
+                <div class="success-content">
+                    <span class="success-icon">📖✨</span>
+                    <span class="success-text">${languageText} E-Book Opened! +10 Space Points</span>
+                </div>
+            `;
+            
+            document.body.appendChild(message);
+            
+            // Auto-remove message after 3 seconds
+            setTimeout(() => {
+                if (message.parentNode) {
+                    message.parentNode.removeChild(message);
+                }
+            }, 3000);
+        }
+        
+        // Main e-book library button
+        document.getElementById('ebookBtn').addEventListener('click', () => {
+            openEbook();
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('ebookModal').addEventListener('click', (e) => {
+            if (e.target.id === 'ebookModal') {
+                closeEbook();
+            }
+        });
+        
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('ebookModal').classList.contains('hidden')) {
+                closeEbook();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceQuest - Cosmic Hub</title>
+    <link rel="stylesheet" href="css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-hub">
+        <header class="game-header">
+            <div class="player-stats">
+                <div class="user-info">
+                    <span class="avatar">👤</span>
+                    <div>
+                        <span id="userName" class="username">Space Explorer</span>
+                        <span id="userRank" class="rank-badge">Space Cadet</span>
+                    </div>
+                </div>
+                <div class="points-display">
+                    <span class="points-label">Cosmic Points:</span>
+                    <span id="userPoints" class="points-value">0</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <button id="aiAssistant" class="ai-btn">🤖 COSMOS-Bot</button>
+                <button id="settingsBtn" class="settings-btn">⚙️</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="central-hub">
+                <h1 class="hub-title">🌌 SpaceQuest Universe</h1>
+                <p class="hub-subtitle">Choose your cosmic adventure!</p>
+            </div>
+            
+            <div class="universe-map">
+
+                <div class="map-location solar-system" data-topic="solar-system" onclick="openLesson('solar-system')">
+                    <div class="location-icon">☀️</div>
+                    <div class="location-label">Solar System Explorer</div>
+                    <div class="location-progress">0%</div>
+                    <div class="location-hover">Explore the Planets!</div>
+                </div>
+
+                <div class="map-location space-station-hub" data-topic="station" onclick="openLesson('space-station')">
+                    <div class="location-icon">🛰️</div>
+                    <div class="location-label">Space Station</div>
+                    <div class="location-progress">0%</div>
+                    <div class="location-hover">Click to Command!</div>
+                </div>
+
+                <div class="map-location galaxy-hub" data-topic="galaxy" onclick="openLesson('galaxy-exploration')">
+                    <div class="location-icon">🌌</div>
+                    <div class="location-label">Galaxy Hub</div>
+                    <div class="location-progress">0%</div>
+                    <div class="location-hover">Click to Discover!</div>
+                </div>
+
+                <div class="map-location solar-flare-zone" data-topic="solar-flare-academy" onclick="openLesson('solar-flare-academy')">
+                    <div class="location-icon">🌞</div>
+                    <div class="location-label">Solar Flare Academy</div>
+                    <div class="location-progress">0%</div>
+                    <div class="location-hover">Advanced Learning!</div>
+                </div>
+
+                <div class="map-location quiz-station" data-topic="quiz" onclick="openLesson('quiz')">
+                    <div class="location-icon">🧠</div>
+                    <div class="location-label">Quiz Station</div>
+                    <div class="location-progress">0%</div>
+                    <div class="location-hover">Test Your Knowledge!</div>
+                </div>
+
+                <div class="map-location game-hub-portal" onclick="openLesson('game-hub')">
+                    <div class="location-icon">🎮</div>
+                    <div class="location-label">Game Hub</div>
+                    <div class="location-progress">100%</div>
+                    <div class="location-hover">All Games Portal!</div>
+                </div>
+            </div>
+
+            <!-- Mission Control Panel -->
+            <div class="mission-control">
+                <h2>🎯 Mission Control</h2>
+                <div class="daily-missions">
+                    <div class="mission-item" data-mission="solar">
+                        <span class="mission-icon">🌞</span>
+                        <span class="mission-text">Complete Solar System tour</span>
+                        <span class="mission-reward">+50 points</span>
+                    </div>
+                    <div class="mission-item" data-mission="quiz">
+                        <span class="mission-icon">🧠</span>
+                        <span class="mission-text">Score 80%+ on space quiz</span>
+                        <span class="mission-reward">+30 points</span>
+                    </div>
+                    <div class="mission-item" data-mission="explore">
+                        <span class="mission-icon">🚀</span>
+                        <span class="mission-text">Visit 3 different locations</span>
+                        <span class="mission-reward">+25 points</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Assistant Modal -->
+        <div id="aiModal" class="ai-modal hidden">
+            <div class="ai-modal-content">
+                <div class="ai-header">
+                    <h3>🤖 COSMOS-Bot Assistant</h3>
+                    <button class="close-ai" onclick="closeAI()">&times;</button>
+                </div>
+                <div class="ai-chat">
+                    <div class="ai-message">
+                        <strong>COSMOS-Bot:</strong> Hello, Space Explorer! I'm here to help you navigate the universe. What would you like to learn about space?
+                    </div>
+                </div>
+                <div class="ai-input-area">
+                    <input type="text" id="aiInput" placeholder="Ask me about space..." maxlength="100">
+                    <button onclick="askAI()">Send 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Notifications -->
+        <div id="achievementNotification" class="achievement-notification hidden">
+            <div class="achievement-content">
+                <span class="achievement-icon">🏆</span>
+                <div class="achievement-text">
+                    <strong>Achievement Unlocked!</strong>
+                    <p id="achievementMessage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Navigation function
+        function openLesson(lessonType) {
+            switch(lessonType) {
+                case 'solar-system':
+                    window.location.href = 'solar-system-explorer.html';
+                    break;
+                case 'solar-flare-academy':
+                    window.location.href = 'space-journey.html';
+                    break;
+                case 'space-station':
+                    window.location.href = 'game-hub.html';
+                    break;
+                case 'galaxy-exploration':
+                    window.location.href = 'game-hub.html';
+                    break;
+                case 'quiz':
+                    window.location.href = 'space-quiz.html';
+                    break;
+                case 'game-hub':
+                    window.location.href = 'game-hub.html';
+                    break;
+                default:
+                    console.log('Unknown lesson type:', lessonType);
+            }
+        }
+
+        // AI Assistant Functions
+        function closeAI() {
+            document.getElementById('aiModal').classList.add('hidden');
+        }
+
+        function askAI() {
+            const input = document.getElementById('aiInput');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            // Add user message
+            const chatDiv = document.querySelector('.ai-chat');
+            chatDiv.innerHTML += `<div class="user-message"><strong>You:</strong> ${question}</div>`;
+            
+            // Generate AI response
+            let response = generateAIResponse(question.toLowerCase());
+            chatDiv.innerHTML += `<div class="ai-message"><strong>COSMOS-Bot:</strong> ${response}</div>`;
+            
+            input.value = '';
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        }
+
+        function generateAIResponse(question) {
+            if (question.includes('planet') || question.includes('solar system')) {
+                return "The Solar System has 8 planets! Mercury is closest to the Sun, followed by Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Each planet has unique characteristics!";
+            } else if (question.includes('sun') || question.includes('star')) {
+                return "The Sun is our nearest star and the center of our solar system! It's a massive ball of hot gas that provides light and heat to all the planets.";
+            } else if (question.includes('moon')) {
+                return "Moons are natural satellites that orbit planets. Earth has 1 moon, but Jupiter has over 90 moons! They come in many different sizes.";
+            } else if (question.includes('space') || question.includes('universe')) {
+                return "Space is the vast expanse that contains everything - stars, planets, galaxies, and more! The universe is so big that light from distant stars takes years to reach us.";
+            } else {
+                return "That's a great question about space! Try exploring our interactive lessons to learn more. The Solar System Explorer is a great place to start!";
+            }
+        }
+
+        // Initialize AI Assistant
+        document.getElementById('aiAssistant').addEventListener('click', function() {
+            document.getElementById('aiModal').classList.remove('hidden');
+        });
+
+        // Allow Enter key in AI input
+        document.getElementById('aiInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                askAI();
+            }
+        });
+    </script>
+</body>
+</html>

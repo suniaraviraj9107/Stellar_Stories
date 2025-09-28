@@ -1,0 +1,67 @@
+{
+  "spaceRanks": [
+    {
+      "id": "space-cadet",
+      "name": "Space Cadet",
+      "minPoints": 0,
+      "maxPoints": 99,
+      "icon": "🚀",
+      "color": "#4CAF50",
+      "description": "Just starting your cosmic journey!"
+    },
+    {
+      "id": "stellar-navigator", 
+      "name": "Stellar Navigator",
+      "minPoints": 100,
+      "maxPoints": 249,
+      "icon": "⭐",
+      "color": "#2196F3", 
+      "description": "Finding your way through the stars"
+    },
+    {
+      "id": "planetary-explorer",
+      "name": "Planetary Explorer", 
+      "minPoints": 250,
+      "maxPoints": 499,
+      "icon": "🪐",
+      "color": "#FF9800",
+      "description": "Discovering new worlds and moons"
+    },
+    {
+      "id": "solar-guardian",
+      "name": "Solar Guardian",
+      "minPoints": 500,
+      "maxPoints": 999,
+      "icon": "☀️", 
+      "color": "#FF5722",
+      "description": "Protecting Earth from solar storms"
+    },
+    {
+      "id": "galaxy-guardian",
+      "name": "Galaxy Guardian",
+      "minPoints": 1000,
+      "maxPoints": 1999,
+      "icon": "🌌",
+      "color": "#9C27B0",
+      "description": "Defending the galaxy from cosmic threats"
+    },
+    {
+      "id": "universe-master",
+      "name": "Universe Master",
+      "minPoints": 2000,
+      "maxPoints": 9999,
+      "icon": "🏆",
+      "color": "#FFD700",
+      "description": "Master of all cosmic knowledge and skills"
+    },
+    {
+      "id": "cosmic-legend",
+      "name": "Cosmic Legend",
+      "minPoints": 10000,
+      "maxPoints": 999999,
+      "icon": "👑",
+      "color": "#E91E63",
+      "description": "A legendary figure in space exploration"
+    }
+  ]
+}

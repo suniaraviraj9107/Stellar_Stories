@@ -1,0 +1,3 @@
+@echo off
+echo Starting SpaceQuest Game...
+start "" "%~dp0\SpaceQuest Game.exe"

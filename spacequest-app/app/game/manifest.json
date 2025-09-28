@@ -1,0 +1,24 @@
+{
+  "name": "EcoQuest - Environmental Education Game",
+  "short_name": "EcoQuest",
+  "description": "Learn about environmental conservation through interactive gameplay",
+  "start_url": "/index.html",
+  "display": "fullscreen",
+  "theme_color": "#4CAF50",
+  "background_color": "#1a1a2e",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["education", "games", "environment"],
+  "lang": "en",
+  "orientation": "landscape"
+}

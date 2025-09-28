@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar Flare Survivor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>☀ Solar Flare Survivor</h1>
+  <canvas id="gameCanvas" width="600" height="800"></canvas>
+  <div id="gameOver" class="hidden">
+    <h2>⚠ Technical Connection Lost on Earth ⚠</h2>
+    <div class="gameStats">
+      <p>Final Score: <span id="finalScore">0</span></p>
+      <p>Survival Time: <span id="finalTime">0</span>s</p>
+    </div>
+    <button onclick="restartGame()">Play Again</button>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
